@@ -86,7 +86,7 @@ Comments explain **why**. The code already says what. The failure mode here is o
 - Comment the code that is there, not code that isn't. Never explain a removed line or warn against
   a tempting alternative — that addresses a hypothetical editor while every real reader pays for it.
   The pull is strongest right after fixing a bug; resist it. That rationale belongs in the commit
-  message and the changeset.
+  message.
 - One line where one line does. No banners, no ASCII art, no JSDoc restating a signature.
 
 A live constraint the code obeys is fair game (`upstream returns null despite the type`).
@@ -115,15 +115,14 @@ metadata takes only `description` and `examples`, and **an absent `ai` object is
 When present it states declarative, non-inferable facts — never use/avoid/never guidance, which
 measurably degrades composition, and never anything already visible in the schema.
 
-### Changesets
+### Releases
 
-Write for the **package consumer**, not the contributor. Build internals, refactor lists and
-type-system mechanics belong in the commit message. A purely internal change needs no changeset.
+Commit messages are the changelog: release-please turns the conventional commits on `main` into the
+release notes. Write the commit title for the **package consumer**, not the contributor. Build
+internals, refactor lists and type-system mechanics belong in the commit body.
 
-Breaking changes flag themselves in the body with a bold `**Breaking:**` prefix and a before/after
-snippet. Every file in `.changeset/` is unreleased and ships as one changelog section, so a changeset
-describes the feature at release, not the increment one PR added — rewrite an existing entry rather
-than adding a sibling that only parses if you read the first.
+Breaking changes put `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` footer with a
+before/after snippet.
 
 ### TypeScript refactoring
 

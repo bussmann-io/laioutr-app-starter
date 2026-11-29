@@ -23,7 +23,6 @@
     "dist"
   ],
   "scripts": {
-    "changeset": "changeset",
     "dev": "pnpm run dev:prepare && nuxi dev playground",
     "dev:build": "nuxi build playground",
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
@@ -35,12 +34,10 @@
     "prepack": "nuxt-module-build build",
     "prepare": "husky",
     "rc:fetch": "laioutr rc fetch",
-    "release": "pnpm run prepack && changeset publish",
     "test": "vitest run",
     "test:mutation": "stryker run",
     "test:types": "vue-tsc --noEmit && vue-tsc --noEmit -p src/runtime/server && cd playground && vue-tsc --noEmit",
-    "test:watch": "vitest watch",
-    "version": "changeset version"
+    "test:watch": "vitest watch"
   },
   "lint-staged": {
     "*.{js,ts,mjs,cjs,vue}": [
@@ -65,7 +62,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@changesets/cli": "^2.31.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@laioutr-app/ui": "^2.42.0",

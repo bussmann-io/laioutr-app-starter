@@ -53,36 +53,26 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 ## Publishing
 
-Releases run through [changesets](https://github.com/changesets/changesets) and publish to npmjs.org
-with [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so CI needs no npm token and
-every release carries provenance.
+Releases run through [release-please](https://github.com/googleapis/release-please). It reads the
+conventional commits on `main`, including direct pushes, and keeps a release PR open with the version
+bump and the changelog. Merging that PR tags the release and creates a GitHub release.
 
-Day to day: run `pnpm changeset` to describe your change and merge it. The release workflow opens a
-"chore: release" PR collecting the pending changesets; merging **that** builds and publishes.
+The publish workflow runs on every GitHub release and packs the module with
+`pnpm publish --dry-run`, so nothing reaches a registry yet.
+
+The release workflow only runs by hand until `RELEASE_TOKEN` is set. Then enable its `push` trigger
+in `.github/workflows/release.yml`.
 
 ### One-time setup per repository
 
-1. **Repository secrets**
-   - `NPM_LAIOUTR_TOKEN` — read access to npm.laioutr.cloud, so CI can install `@laioutr-core/*`.
-   - `RELEASE_TOKEN` — a fine-grained PAT owned by the org, scoped to this repo, with **Contents:
-     read and write** and **Pull requests: read and write**. A PR opened with the default
-     `GITHUB_TOKEN` cannot trigger workflows, so release PRs would arrive with no CI and could never
-     satisfy a required-status rule.
+**Repository secrets**
 
-2. **Bootstrap the package on npm.** Trusted publishing is configured on a package that already
-   exists, so the very first version has to be published by hand. `publishConfig.provenance` fails
-   outside CI — there is no OIDC provider — so disable it for that one publish:
-
-   ```bash
-   pnpm prepack
-   npm publish --access public --no-provenance
-   ```
-
-   A brand-new package can 404 on the registry for a few minutes afterwards. That is replication lag,
-   not a failed publish; check again before re-running anything.
-
-3. **Configure the trusted publisher** on the package's npm settings page: GitHub Actions,
-   this repository, workflow `release.yml`. Every release after that is tokenless.
+- `NPM_LAIOUTR_TOKEN` — an organization API key with `registry:read`, so CI can install
+  `@laioutr-core/*`.
+- `RELEASE_TOKEN` — a fine-grained PAT owned by the org, scoped to this repo, with **Contents**,
+  **Pull requests** and **Issues: read and write**. release-please labels its release PRs through
+  the issues API. A PR opened with the default `GITHUB_TOKEN` cannot trigger workflows, so release
+  PRs would arrive with no CI and could never satisfy a required-status rule.
 
 ### Private publishing
 
@@ -92,7 +82,7 @@ If you want to publish a private package to npm.laioutr.cloud, you need to:
 2. Add this line to the root of the `package.json` file: `"publishConfig": { "registry": "https://npm.laioutr.cloud/" }`
 3. Make sure your package-name follows the `@laioutr-org/<organization-slug>__<package-name>` format.
 
-After that you can run `pnpm release` to publish the package to npm.laioutr.cloud.
+After that you can run `pnpm publish` to publish the package to npm.laioutr.cloud.
 
 More information for publishing can be found in the [NPM Guide](https://docs.laioutr.com/cockpit/project-settings/npm#publish-an-organization-package).
 
