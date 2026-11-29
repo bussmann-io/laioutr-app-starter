@@ -19,6 +19,10 @@ pnpm test:types                            # vue-tsc over the module and the pla
 pnpm vitest run src/path/to/file.test.ts   # a single suite
 ```
 
+knip, dependency-cruiser, jscpd, Stryker and commitlint keep their configs in `dev-ops/`. Only the
+`package.json` scripts and the git hooks pass those paths, so a bare `pnpm exec knip` runs without its
+config. Use `pnpm lint:deps`, `pnpm test:mutation` and the other scripts instead.
+
 ## Architecture
 
 `src/module.ts` is the Nuxt module entry: it registers runtime config, server routes, public assets

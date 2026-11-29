@@ -51,6 +51,23 @@ We use ESLint and Prettier to lint and format the code. This repository contains
 
 The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint), which checks Laioutr-specific rules like the split between app and server code, orchestr handlers, and section and block schemas. `pnpm lint` and your editor report them next to the others.
 
+Every check runs in CI:
+
+- `pnpm lint` — ESLint with larrylint, plus rules for logging through evlog, short comments, and awaited promises.
+- `pnpm lint:format` — Prettier.
+- `pnpm lint:css` — Stylelint.
+- `pnpm lint:deps` — unused code (knip), import cycles (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
+- `pnpm test:types` — vue-tsc.
+- `pnpm test` — Vitest.
+- `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
+- `pnpm test:mutation` — Stryker. CI runs it weekly.
+
+CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.
+
+Git hooks run the fast checks. Before a commit, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` runs. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
+
+The configs of tools that only run from scripts live in `dev-ops/`. The scripts pass their paths, so run those tools through `pnpm run`.
+
 ## Logging
 
 The module installs [evlog](https://www.evlog.dev), so every request emits one structured wide event. Server code adds to it and throws errors that say why and how to fix:
