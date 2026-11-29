@@ -1,4 +1,7 @@
+import eslintComments from '@eslint-community/eslint-plugin-eslint-comments';
+import jsdocPlugin from 'eslint-plugin-jsdoc';
 import larrylint from 'larrylint';
+import comments from './dev-ops/eslint/comments.mjs';
 import config from '@laioutr/eslint-config/nuxt-module';
 
 const logWith = 'Log with useLogger(event) from evlog/nitro on the server, or log on the client.';
@@ -13,6 +16,26 @@ const consolaImport = {
 export default [
   ...config,
   ...(await larrylint()),
+  {
+    plugins: { comments, jsdoc: jsdocPlugin, '@eslint-community/eslint-comments': eslintComments },
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+    rules: {
+      'comments/max-lines': 'error',
+      'comments/no-banners': 'error',
+      'jsdoc/informative-docs': 'error',
+      '@eslint-community/eslint-comments/require-description': 'error',
+    },
+  },
+  {
+    files: ['src/**/*.{ts,vue}'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname, extraFileExtensions: ['.vue'] },
+    },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+    },
+  },
   {
     files: ['src/runtime/**/*.{ts,vue}'],
     rules: {

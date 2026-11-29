@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
+/* eslint-disable @typescript-eslint/no-empty-object-type -- the option and runtime config interfaces start empty for the app to fill */
 import { createResolver, defineNuxtModule, installModule, useLogger } from '@nuxt/kit';
 import { defu } from 'defu';
 import { z } from 'zod';
