@@ -51,6 +51,27 @@ We use ESLint and Prettier to lint and format the code. This repository contains
 
 The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint), which checks Laioutr-specific rules like the split between app and server code, orchestr handlers, and section and block schemas. `pnpm lint` and your editor report them next to the others.
 
+## Logging
+
+The module installs [evlog](https://www.evlog.dev), so every request emits one structured wide event. Server code adds to it and throws errors that say why and how to fix:
+
+```ts
+import { createError } from 'evlog';
+import { useLogger } from 'evlog/nitro';
+
+export default defineOrchestr.queryHandler(ProductQuery, async ({ input, event }) => {
+  useLogger(event).set({ product: { id: input.id } });
+  throw createError({
+    message: 'Product not found',
+    status: 404,
+    why: 'The shop has no product with this id',
+    fix: 'Check the id in Studio',
+  });
+});
+```
+
+`LOG_LEVEL` (`debug`, `info`, `warn` or `error`, default `info`) sets the lowest level that is logged. ESLint rejects `console`, `consola` and h3's `createError` in `src/runtime`.
+
 ## Publishing
 
 Releases run through [release-please](https://github.com/googleapis/release-please). It reads the

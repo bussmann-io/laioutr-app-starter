@@ -18,8 +18,9 @@ the environment (env vars, cache backends).
    unit — never the build, the Nitro function, or the page. The archetype: one Magento
    price with excess decimals made `Money.fromDecimal` throw, which failed the whole
    query and blanked every product slider.
-2. **Degrade loudly.** Fallback + `console.warn` naming the offending unit's id (market
-   slug, redirect id, entity id) and what was substituted. A silent fallback is as wrong
+2. **Degrade loudly.** Fallback + an evlog warning (`useLogger(event).warn(…)` from
+   `evlog/nitro` on the server, `log.warn(…)` on the client) naming the offending unit's id
+   (market slug, redirect id, entity id) and what was substituted. A silent fallback is as wrong
    as a crash — it just moves the debugging to someone with less context.
 3. **Fail-soft lives in the data path, not in components.** Vue's server renderer wraps
    the render in `try/finally` with no catch: `onErrorCaptured` and error boundaries

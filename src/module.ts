@@ -1,9 +1,18 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
-import { createResolver, defineNuxtModule, installModule } from '@nuxt/kit';
+import { createResolver, defineNuxtModule, installModule, useLogger } from '@nuxt/kit';
 import { defu } from 'defu';
+import { z } from 'zod';
 import { registerLaioutrApp } from '@laioutr-core/kit';
 import type { Nuxt } from '@nuxt/schema';
 import { name, version } from '../package.json';
+
+const logLevel = z
+  .enum(['debug', 'info', 'warn', 'error'])
+  .default('info')
+  .catch(({ input }) => {
+    useLogger(name).warn(`LOG_LEVEL "${String(input)}" is not debug, info, warn or error, so evlog logs from info.`);
+    return 'info';
+  });
 
 /**
  * The options the module adds to the nuxt.config.ts.
@@ -52,6 +61,12 @@ export default defineNuxtModule<ModuleOptions>({
       orchestrDirs: [resolveRuntimeModule('server/orchestr')],
       sections: [resolveRuntimeModule('app/sections')],
       blocks: [resolveRuntimeModule('app/blocks')],
+    });
+
+    await installModule('evlog/nuxt', {
+      env: { service: name },
+      minLevel: logLevel.parse(process.env.LOG_LEVEL),
+      exclude: ['/favicon.ico', '/robots.txt', '/api/_nuxt_icon/**', '/_nuxt/**', '/_ipx/**', '/__nuxt_devtools__/**', '/.well-known/**'],
     });
 
     // Install peer-dependency modules only on prepare-step.
