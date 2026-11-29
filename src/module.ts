@@ -37,7 +37,7 @@ export default defineNuxtModule<ModuleOptions>({
     // Runtime configuration for this module
     // These two statements can be removed if you don't provide a runtime config
     nuxt.options.runtimeConfig[name] = defu(nuxt.options.runtimeConfig[name] as Parameters<typeof defu>[0], _options);
-    nuxt.options.runtimeConfig.public[name] = defu(nuxt.options.runtimeConfig.public[name] as Parameters<typeof defu>[0], _options);
+    nuxt.options.runtimeConfig.public[name] = defu(nuxt.options.runtimeConfig.public[name] as Parameters<typeof defu>[0], {});
 
     // Apply runtime config types for this module
     applyRuntimeConfigTypes(nuxt);

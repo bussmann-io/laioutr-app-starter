@@ -49,6 +49,8 @@ You can find a thorough guide on getting started with Laioutr development in our
 
 We use ESLint and Prettier to lint and format the code. This repository contains opinionated configurations for both tools. You can, of course, replace them with your own configurations.
 
+The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint), which checks Laioutr-specific rules like the split between app and server code, orchestr handlers, and section and block schemas. `pnpm lint` and your editor report them next to the others.
+
 ## Publishing
 
 Releases run through [changesets](https://github.com/changesets/changesets) and publish to npmjs.org

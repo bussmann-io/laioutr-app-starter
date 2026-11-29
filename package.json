@@ -63,6 +63,7 @@
     "@types/node": "latest",
     "@vueuse/core": "13.1.0",
     "eslint": "^9.35.0",
+    "larrylint": "^0.2.3",
     "nuxt": "3.16.2",
     "pinia": "3.0.2",
     "typescript": "5.9.2",
