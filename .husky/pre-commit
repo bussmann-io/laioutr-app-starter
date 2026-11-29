@@ -1,0 +1,3 @@
+[ -f .nuxt/tsconfig.json ] || { echo "Run pnpm dev:prepare first: lint and typecheck need .nuxt."; exit 1; }
+pnpm exec lint-staged
+pnpm run test:types

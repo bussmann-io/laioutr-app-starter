@@ -58,3 +58,6 @@ coverage
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Stryker
+.stryker-tmp

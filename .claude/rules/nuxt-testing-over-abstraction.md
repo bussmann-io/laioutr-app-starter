@@ -66,7 +66,7 @@ const nuxt = useNuxtApp();
 const unhook = nuxt.hook('frontend-core:analytics:project', handler);
 ```
 
-The fake above ignored the hook *name*, so renaming the hook in production left it green. Any fake
+The fake above ignored the hook _name_, so renaming the hook in production left it green. Any fake
 that restates how a framework mechanism works can drift from it silently — that is the whole class.
 
 **A comment naming tests as the motive is the tell.** `// so it stays testable without Nuxt` next
@@ -137,7 +137,7 @@ against those three tools before concluding a seam is needed.**
 
 A visitor-token fake stored cookies in a `Map`, so writes landed immediately. Real `useCookie`
 writes through a `flush: 'pre'` watcher, so `document.cookie` lags a tick — and production had
-always gone through `useCookie`. A test named *"deletes synchronously on revoke"* therefore
+always gone through `useCookie`. A test named _"deletes synchronously on revoke"_ therefore
 asserted a property the shipped code never had, and would have kept passing if deletion had been
 deferred much further.
 

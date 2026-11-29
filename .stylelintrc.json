@@ -1,0 +1,17 @@
+{
+  "plugins": ["stylelint-no-unsupported-browser-features"],
+  "overrides": [
+    {
+      "files": ["**/*.vue"],
+      "extends": ["stylelint-config-html/vue"]
+    }
+  ],
+  "rules": {
+    "plugin/no-unsupported-browser-features": [
+      true,
+      {
+        "ignorePartialSupport": true
+      }
+    ]
+  }
+}
