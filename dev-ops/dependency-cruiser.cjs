@@ -9,7 +9,7 @@ module.exports = {
     {
       name: 'no-dev-dependencies-in-runtime',
       severity: 'error',
-      from: { path: '^src/' },
+      from: { path: '^src/', pathNot: '\\.test\\.ts$' },
       to: { dependencyTypes: ['npm-dev'], dependencyTypesNot: ['type-only', 'npm-peer'], pathNot: '^node_modules/(@nuxt/schema|nuxt)/' },
     },
   ],

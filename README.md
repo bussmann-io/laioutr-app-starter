@@ -58,7 +58,7 @@ Every check runs in CI:
 - `pnpm lint:css` — Stylelint.
 - `pnpm lint:deps` — unused code (knip), import cycles (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
 - `pnpm test:types` — vue-tsc.
-- `pnpm test` — Vitest.
+- `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
 - `pnpm test:mutation` — Stryker. CI runs it weekly.
 

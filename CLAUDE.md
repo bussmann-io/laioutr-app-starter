@@ -112,7 +112,9 @@ explicitly asked. Tests for composables, helpers and pure logic are wanted.
 Prefer plain `defineConfig` in `vitest.config.ts` for pure-function suites. `@nuxt/test-utils`'
 `defineVitestConfig` boots a Nuxt instance and pulls in happy-dom to build a DOM those suites never
 touch, and it regenerates the root `.nuxt` without the playground's config. Reserve it for tests that
-genuinely need the Nuxt environment, like the e2e fixture in `test/`.
+genuinely need the Nuxt environment. `vitest.config.ts` keeps that split: the `unit` group runs
+`src/**/*.test.ts` in Node, the `nuxt` group boots the playground for `src/runtime/app/**/*.test.ts`,
+and the `e2e` group runs the fixture in `test/`, which starts its own server.
 
 `defineSection`'s `studio.description` carries the load for both humans and agents. The optional `ai`
 metadata takes only `description` and `examples`, and **an absent `ai` object is the normal state**.

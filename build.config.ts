@@ -9,4 +9,9 @@ export default defineBuildConfig({
     '@laioutr-core/frontend-core',
     '@laioutr-core/kit',
   ],
+  hooks: {
+    'mkdist:entry:options'(_ctx, _entry, options) {
+      options.pattern = ['**', '!**/*.test.ts'];
+    },
+  },
 });
