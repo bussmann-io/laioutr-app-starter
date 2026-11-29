@@ -1,10 +1,9 @@
 name: release
 
 on:
-  workflow_dispatch:
-  # push:
-  #   branches:
-  #     - main
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -18,6 +17,15 @@ jobs:
     if: github.repository != 'laioutr/app-starter'
     runs-on: ubuntu-latest
     steps:
+      - name: Check the release token
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if [ -z "$RELEASE_TOKEN" ]; then
+            echo "::error::The RELEASE_TOKEN secret is not set. Add a fine-grained PAT with Contents, Pull requests and Issues: read and write."
+            exit 1
+          fi
+
       # A PR opened with the default GITHUB_TOKEN cannot trigger further workflows, so release PRs
       # would never get CI. This token gives them a different identity.
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0

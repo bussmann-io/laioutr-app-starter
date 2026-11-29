@@ -98,8 +98,7 @@ bump and the changelog. Merging that PR tags the release and creates a GitHub re
 The publish workflow runs on every GitHub release and packs the module with
 `pnpm publish --dry-run`, so nothing reaches a registry yet.
 
-The release workflow only runs by hand until `RELEASE_TOKEN` is set. Then enable its `push` trigger
-in `.github/workflows/release.yml`.
+Without `RELEASE_TOKEN`, the release workflow stops with an error naming it.
 
 ### One-time setup per repository
 
