@@ -1,8 +1,12 @@
 name: mutation
 
 on:
-  schedule:
-    - cron: '0 3 * * 1'
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -44,6 +48,14 @@ jobs:
       # import resolver cannot read any path and every import reports as unresolved.
       - name: Prepare
         run: pnpm run dev:prepare
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: reports/stryker-incremental.json
+          key: stryker-${{ github.ref }}-${{ github.sha }}
+          restore-keys: |
+            stryker-${{ github.ref }}-
+            stryker-refs/heads/main-
 
       - name: Mutation tests
         run: pnpm run test:mutation

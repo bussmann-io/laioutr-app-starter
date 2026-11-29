@@ -60,7 +60,7 @@ Every check runs in CI:
 - `pnpm test:types` — vue-tsc.
 - `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
-- `pnpm test:mutation` — Stryker. CI runs it weekly.
+- `pnpm test:mutation` — Stryker on `src/runtime`. CI runs it on every PR and push to `main`, and reuses earlier results for unchanged code.
 
 CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.
 
@@ -96,7 +96,34 @@ conventional commits on `main`, including direct pushes, and keeps a release PR 
 bump and the changelog. Merging that PR tags the release and creates a GitHub release.
 
 The publish workflow runs on every GitHub release and packs the module with
-`pnpm publish --dry-run`, so nothing reaches a registry yet.
+`pnpm publish --dry-run`, so the template's placeholder package never reaches a registry. In an app
+made from the template, replace the last step of `.github/workflows/publish.yml` with one of these.
+
+For npmjs.org with trusted publishing, which needs no token, give the job `id-token: write` and publish
+with npm:
+
+```yaml
+permissions:
+  contents: read
+  id-token: write
+```
+
+```yaml
+- name: Publish
+  run: npm publish --access public
+```
+
+A trusted publisher can only be added to an existing package. Publish the first version by hand, then
+add this repository and `publish.yml` as the trusted publisher in the package's settings on npmjs.com.
+
+For npm.laioutr.cloud, set up the package as described in [Private publishing](#private-publishing).
+Then store an organization API key with `registry:publish` as `NPM_LAIOUTR_PUBLISH_TOKEN`, pass it to
+the registry step instead of `NPM_LAIOUTR_TOKEN`, and publish with pnpm:
+
+```yaml
+- name: Publish
+  run: pnpm publish --no-git-checks
+```
 
 Without `RELEASE_TOKEN`, the release workflow stops with an error naming it.
 
