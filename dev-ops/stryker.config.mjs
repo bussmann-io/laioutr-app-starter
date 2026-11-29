@@ -2,7 +2,7 @@ export default {
   testRunner: 'vitest',
   plugins: ['@stryker-mutator/vitest-runner'],
   mutate: ['src/runtime/**/*.ts', '!src/**/*.test.ts', '!src/**/*.d.ts'],
-  ignorePatterns: ['!.nuxt', '!playground/.nuxt'],
+  ignorePatterns: ['dist', '!.nuxt', '!playground/.nuxt'],
   allowEmpty: true,
   incremental: true,
   reporters: ['clear-text', 'progress', 'html'],

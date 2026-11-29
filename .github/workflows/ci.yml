@@ -137,6 +137,17 @@ jobs:
       - name: Test
         run: pnpm run test
 
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: reports/stryker-incremental.json
+          key: stryker-${{ github.ref }}-${{ github.sha }}
+          restore-keys: |
+            stryker-${{ github.ref }}-
+            stryker-refs/heads/main-
+
+      - name: Mutation tests
+        run: pnpm run test:mutation
+
   build:
     runs-on: ubuntu-latest
     needs: [lint, typecheck, test]
