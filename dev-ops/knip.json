@@ -9,12 +9,8 @@
   ],
   "project": ["src/**/*.{ts,vue}", "test/**/*.{ts,vue}", "playground/**/*.{ts,vue}"],
   "ignore": ["**/.nuxt/**"],
-  "ignoreDependencies": [
-    "zod",
-    "@laioutr-core/canonical-types",
-    "postcss-html",
-    "stylelint-config-html",
-    "stylelint-no-unsupported-browser-features",
-    "@stryker-mutator/vitest-runner"
-  ]
+  "ignoreDependencies": ["@laioutr-core/canonical-types"],
+  "commitlint": {
+    "config": ["dev-ops/commitlint.config.cjs"]
+  }
 }

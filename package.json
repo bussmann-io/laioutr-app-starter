@@ -28,14 +28,14 @@
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
     "lint": "eslint .",
     "lint:css": "stylelint \"**/*.{css,vue}\" --allow-empty-input",
-    "lint:deps": "knip && depcruise src && jscpd && fallow health --complexity",
+    "lint:deps": "knip --config dev-ops/knip.json && depcruise --config dev-ops/dependency-cruiser.cjs src && jscpd --config dev-ops/jscpd.json src playground test && fallow health --complexity",
     "lint:format": "prettier --check .",
     "lint:package": "publint && attw --pack . --profile esm-only",
     "prepack": "nuxt-module-build build",
     "prepare": "husky",
     "rc:fetch": "laioutr rc fetch",
     "test": "vitest run",
-    "test:mutation": "stryker run",
+    "test:mutation": "stryker run dev-ops/stryker.config.mjs",
     "test:types": "vue-tsc --noEmit && vue-tsc --noEmit -p src/runtime/server && cd playground && vue-tsc --noEmit",
     "test:watch": "vitest watch"
   },
@@ -54,6 +54,7 @@
   "browserslist": [
     "> 0.5% and not dead"
   ],
+  "prettier": "@laioutr/prettier-config",
   "dependencies": {
     "@laioutr-core/kit": "^0.89.0",
     "@nuxt/kit": "3.16.2",

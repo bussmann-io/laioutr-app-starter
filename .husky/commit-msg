@@ -1,1 +1,1 @@
-pnpm exec commitlint --edit "$1"
+pnpm exec commitlint --config dev-ops/commitlint.config.cjs --edit "$1"

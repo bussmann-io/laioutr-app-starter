@@ -1,8 +1,0 @@
-dist
-node_modules
-.nuxt
-.output
-playground/.nuxt
-playground/.output
-coverage
-reports

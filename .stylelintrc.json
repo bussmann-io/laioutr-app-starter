@@ -1,4 +1,5 @@
 {
+  "ignoreFiles": ["dist/**", "**/.nuxt/**", "**/.output/**", "coverage/**", "reports/**"],
   "plugins": ["stylelint-no-unsupported-browser-features"],
   "overrides": [
     {

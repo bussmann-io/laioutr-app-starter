@@ -59,7 +59,7 @@ jobs:
 
       - name: Commit messages
         if: github.event_name == 'pull_request'
-        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+        run: pnpm exec commitlint --config dev-ops/commitlint.config.cjs --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
 
   typecheck:
     runs-on: ubuntu-latest
