@@ -6,6 +6,8 @@ pkgs.mkShellNoCC {
   buildInputs = with pkgs; [
     nodejs_24
     pnpm
+    actionlint
+    zizmor
   ];
 
   shellHook = ''

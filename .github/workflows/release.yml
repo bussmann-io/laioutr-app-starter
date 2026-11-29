@@ -20,7 +20,7 @@ jobs:
     steps:
       # A PR opened with the default GITHUB_TOKEN cannot trigger further workflows, so release PRs
       # would never get CI. This token gives them a different identity.
-      - uses: googleapis/release-please-action@v5
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
           config-file: dev-ops/release-please-config.json
