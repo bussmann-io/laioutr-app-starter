@@ -3,6 +3,7 @@ import jsdocPlugin from 'eslint-plugin-jsdoc';
 import larrylint from 'larrylint';
 import comments from './dev-ops/eslint/comments.mjs';
 import config from '@laioutr/eslint-config/nuxt-module';
+import cssLayers from '@laioutr/eslint-config/vue-css-layers';
 
 const logWith = 'Log with useLogger(event) from evlog/nitro on the server, or log on the client.';
 
@@ -13,9 +14,12 @@ const consolaImport = {
   message: `consola skips evlog's wide events. ${logWith}`,
 };
 
+const named = (files, message) => ({ files, rules: { 'no-restricted-syntax': ['error', { selector: 'Program', message }] } });
+
 export default [
   ...config,
   ...(await larrylint()),
+  ...cssLayers,
   {
     plugins: { comments, jsdoc: jsdocPlugin, '@eslint-community/eslint-comments': eslintComments },
     linterOptions: { reportUnusedDisableDirectives: 'error' },
@@ -24,6 +28,7 @@ export default [
       'comments/no-banners': 'error',
       'jsdoc/informative-docs': 'error',
       '@eslint-community/eslint-comments/require-description': 'error',
+      'no-warning-comments': ['error', { terms: ['fallow-ignore'], location: 'anywhere' }],
     },
   },
   {
@@ -37,10 +42,37 @@ export default [
     },
   },
   {
+    files: ['src/runtime/app/**/*.vue'],
+    rules: { 'vue/enforce-style-attribute': ['error', { allow: ['plain'] }] },
+  },
+  {
     files: ['src/runtime/**/*.{ts,vue}'],
     rules: {
       'no-restricted-globals': ['error', consoleGlobal],
       'no-restricted-syntax': ['error', consolaImport],
+    },
+  },
+  {
+    files: ['src/runtime/app/{sections,blocks}/**/*.vue'],
+    rules: {
+      'vue/max-lines-per-block': ['error', { template: 60, skipBlankLines: true }],
+      'vue/no-restricted-block': [
+        'error',
+        { element: 'style', message: 'Sections and blocks have no styles of their own. Move the markup and its styles to a component.' },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        consolaImport,
+        {
+          selector: "Property[key.name='name'] > Literal[value=/^(background|customBackground|margin|padding)$/]",
+          message: 'This field exists in shared-fields/. Import it, so it looks and works the same everywhere.',
+        },
+        {
+          selector:
+            "Property[key.name='name'] > Literal[value=/^(sectionBackground|backgroundColor|blockMargin|blockPadding|innerBlockPadding)$/]",
+          message: 'Laioutr calls these fields background, margin and padding. Import them from shared-fields/.',
+        },
+      ],
     },
   },
   {
@@ -72,4 +104,7 @@ export default [
       ],
     },
   },
+  named(['src/**/+([!.])-*.ts', 'src/**/[A-Z]*.ts'], 'TypeScript files are named in camelCase, such as bySlug.query.ts. Rename this file.'),
+  named(['src/**/*-*.vue', 'src/**/[a-z]*.vue'], 'Components are named in PascalCase, such as EventCard.vue. Rename this file.'),
+  named(['src/**/*[A-Z]*/**/*.{ts,vue}'], 'Folders are named in kebab-case, such as page-types. Rename the folder of this file.'),
 ];

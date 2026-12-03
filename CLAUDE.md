@@ -33,7 +33,7 @@ to this list in the same pull request.
 src/
   module.ts                                registers folders and options, no feature code
   globalExtensions.ts                      type augmentations
-  setup/*.ts                               build-time setup of other Nuxt modules
+  setup/*.ts                               build-time setup that module.ts calls, one file per topic
   runtime/app/
     sections/<domain>/Section*.vue
     blocks/<domain>/Block*.vue
@@ -44,7 +44,7 @@ src/
     assets/*.css
     public/app-<name>/**
   runtime/server/
-    orchestr/<domain>/*.<type>.ts          handlers, lowercase names such as by-slug.query.ts
+    orchestr/<domain>/*.<type>.ts          handlers such as bySlug.query.ts
     orchestr/plugins/*.ts                  Nitro plugins
     mappers/<domain>/*.ts                  turn backend data into the shape of a token
     utils/<domain>/*.ts
@@ -55,7 +55,7 @@ src/
     nitro/middleware/*.ts                  request middleware
   runtime/shared/
     tokens/*.ts
-    pageTypes/*.pagetype.ts
+    page-types/*.pagetype.ts
     utils/<domain>/*.ts                    functions without state, for both sides
 ```
 
@@ -64,6 +64,9 @@ src/
 - `<service>` is the external system a client talks to, such as `shopware`.
 - `<name>` is the app segment of the package name.
 
+Folders are named in kebab-case, TypeScript files in camelCase and components in PascalCase. ESLint
+checks this.
+
 **Imports between these folders:**
 
 - Sections and blocks render components. Sections never import blocks, blocks never import sections.
@@ -71,9 +74,22 @@ src/
 - Handlers get API clients from the builders in `middleware/`, never from `client/`.
 - A domain uses another domain only through its tokens and composables. `pnpm lint:deps` checks this.
 
-A function without state goes to `shared/utils/`, so there is no `app/utils/`. Nitro loads
-`server/nitro/` on its own: `nitro/api/app-<name>/cart.get.ts` answers `GET /api/app-<name>/cart`
-without an entry in `module.ts`.
+A function without state goes to `shared/utils/`, so there is no `app/utils/`. Files in `app/plugins/`
+and `server/nitro/` load on their own, without an entry in `module.ts`:
+`nitro/api/app-<name>/cart.get.ts` answers `GET /api/app-<name>/cart`.
+
+**The `events` domain is the example to copy.** It has the files a domain usually needs, backed by
+`demo`, a made-up API with fixed data. When you add a domain, follow its path through the layers:
+
+1. `client/demo/createDemoClient.ts` validates every record with zod. One broken record costs only itself.
+2. `middleware/defineDemo.ts` puts the client into the context of all handlers.
+3. `orchestr/events/` answers the tokens from `shared/tokens/events.ts`. Queries pass their records on,
+   and the resolver fetches only what is missing.
+4. `mappers/events/toEventBase.ts` turns a record into the shape of the token.
+5. `SectionEventList.vue` gets the events through its `query` field and hands them to `EventList.vue`.
+6. `useEventRegistration.ts` runs the action and turns its result into the state of the form.
+
+Types come from the token all the way to the component. No step needs a cast.
 
 **Orchestr handler types**, by filename suffix under `src/runtime/server/orchestr/<domain>/`:
 
@@ -160,6 +176,16 @@ Real external identifiers are fine: ticket keys, RFC numbers, published spec sec
 upstream issue URLs.
 
 ### Sections and blocks
+
+A section or block holds its schema and passes the data on. ESLint allows it 60 template lines and no
+`<style>`; markup and styles live in `components/<domain>/`.
+
+- Background, margin and padding come from `shared-fields/` and go into `ContentFrame.vue`. Never write
+  these fields again. When a third section needs the same field, move that one there too.
+- Keep all imports in the first `<script>` block. ESLint sorts both blocks as one list and cannot fix a
+  split one.
+- Styles sit in `@layer lui-components`, without `scoped`. The root class is the file name in kebab-case,
+  so `EventList.vue` has `.event-list`.
 
 Do not write Vue component tests — no mounting, no Vue Test Utils, no component snapshots — unless
 explicitly asked. Tests for composables, helpers and pure logic are wanted.

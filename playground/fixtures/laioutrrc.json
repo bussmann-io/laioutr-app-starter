@@ -2,14 +2,22 @@
   "version": 6,
   "laioutr": {},
   "config": {},
-  "apps": [{ "name": "@laioutr-app/ui", "version": "latest", "config": {} }],
+  "apps": [
+    {
+      "name": "@laioutr-app/ui",
+      "version": "latest",
+      "config": {}
+    }
+  ],
   "languages": {
     "lang_en": {
       "id": "lang_en",
       "code": "en",
       "name": "English",
       "fallbacks": [],
-      "domains": ["playground.example"]
+      "domains": [
+        "playground.example"
+      ]
     }
   },
   "markets": {
@@ -22,7 +30,11 @@
       "status": "active",
       "defaultDomainId": "domain_default",
       "domains": {
-        "domain_default": { "id": "domain_default", "host": "playground.example", "languageId": "lang_en" }
+        "domain_default": {
+          "id": "domain_default",
+          "host": "playground.example",
+          "languageId": "lang_en"
+        }
       },
       "studio": {}
     }
@@ -39,9 +51,25 @@
       "variants": {
         "variant_default": {
           "id": "variant_default",
-          "queries": {},
-          "seo": { "title": {}, "description": {} },
-          "studio": { "label": "Default" },
+          "queries": {
+            "query_events": {
+              "id": "query_events",
+              "createdAt": "2026-01-01T00:00:00.000Z",
+              "updatedAt": "2026-01-01T00:00:00.000Z",
+              "token": "my-laioutr-app/events/list",
+              "inputRules": {},
+              "studio": {
+                "label": "Events"
+              }
+            }
+          },
+          "seo": {
+            "title": {},
+            "description": {}
+          },
+          "studio": {
+            "label": "Default"
+          },
           "createdAt": "2026-01-01T00:00:00.000Z",
           "updatedAt": "2026-01-01T00:00:00.000Z",
           "sections": {
@@ -56,12 +84,127 @@
                 "createdAt": "2026-01-01T00:00:00.000Z",
                 "updatedAt": "2026-01-01T00:00:00.000Z",
                 "props": {
-                  "heading": { "type": "static-localized", "value": { "en": "Your app playground is running" } },
+                  "heading": {
+                    "type": "static-localized",
+                    "value": {
+                      "en": "Your app playground is running"
+                    }
+                  },
                   "subline": {
                     "type": "static-localized",
                     "value": {
                       "en": "This page is placeholder content. To see your project here, run: pnpm rc:fetch -p <organization-slug>/<project-slug> -s <project-secret>"
                     }
+                  }
+                },
+                "slots": {},
+                "studio": {}
+              },
+              "section_events": {
+                "id": "section_events",
+                "type": "section",
+                "component": "SectionEventList",
+                "index": "a1",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "props": {
+                  "heading": {
+                    "type": "static-localized",
+                    "value": {
+                      "en": "Events"
+                    }
+                  },
+                  "events": {
+                    "type": "entity-set",
+                    "queryId": "query_events"
+                  },
+                  "padding": {
+                    "type": "static",
+                    "value": "m"
+                  }
+                },
+                "slots": {},
+                "studio": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "page_event": {
+      "id": "page_event",
+      "type": "my-laioutr-app/event-detail",
+      "path": "/events/:slug",
+      "queries": {
+        "query_event": {
+          "id": "query_event",
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "alias": "event",
+          "urlAlias": "_",
+          "token": "my-laioutr-app/events/by-slug",
+          "inputRules": {
+            "slug": {
+              "var": "route.params.slug"
+            }
+          },
+          "studio": {
+            "label": "Event of the page"
+          }
+        }
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "variants": {
+        "variant_default": {
+          "id": "variant_default",
+          "queries": {},
+          "seo": {
+            "title": {},
+            "description": {}
+          },
+          "studio": {
+            "label": "Default"
+          },
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "sections": {
+            "header": {},
+            "footer": {},
+            "body": {
+              "section_event": {
+                "id": "section_event",
+                "type": "section",
+                "component": "SectionEventDetail",
+                "index": "a0",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z",
+                "props": {
+                  "event": {
+                    "type": "entity-set",
+                    "queryId": "query_event"
+                  },
+                  "registerText": {
+                    "type": "static-localized",
+                    "value": {
+                      "en": "Register"
+                    }
+                  },
+                  "registeredText": {
+                    "type": "static-localized",
+                    "value": {
+                      "en": "You are registered."
+                    }
+                  },
+                  "fullText": {
+                    "type": "static-localized",
+                    "value": {
+                      "en": "This event is full."
+                    }
+                  },
+                  "padding": {
+                    "type": "static",
+                    "value": "m"
                   }
                 },
                 "slots": {},
@@ -74,5 +217,10 @@
     }
   },
   "redirects": [],
-  "templates": { "blocks": {}, "pages": {}, "sections": {}, "sharedSections": {} }
+  "templates": {
+    "blocks": {},
+    "pages": {},
+    "sections": {},
+    "sharedSections": {}
+  }
 }

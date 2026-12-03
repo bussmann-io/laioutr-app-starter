@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 describe('ssr', async () => {
   await setup({
     rootDir: fileURLToPath(new URL('./fixtures/basic', import.meta.url)),
+    buildDir: fileURLToPath(new URL('./fixtures/basic/.nuxt/test/basic', import.meta.url)),
   });
 
   it('renders the index page', async () => {

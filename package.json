@@ -109,6 +109,7 @@
     "vue-tsc": "3.3.14"
   },
   "peerDependencies": {
+    "@laioutr-app/ui": ">=2.42.0",
     "@laioutr-core/canonical-types": ">=0.26.2",
     "@laioutr-core/core-types": ">=0.37.1",
     "@laioutr-core/frontend-core": ">=0.37.1"

@@ -45,6 +45,20 @@ That's it! You can now use My Laioutr App in your [Laioutr Frontend](https://lai
 
 You can find a thorough guide on getting started with Laioutr development in our [developer guide](https://docs.laioutr.com/getting-started/next-steps/local-setup).
 
+## The example
+
+`pnpm dev` shows a list of events on the start page. It comes from the example domain `events`, which has the files a domain usually needs. The data comes from `demo`, a made-up API with fixed records, so it runs without a network. [CLAUDE.md](CLAUDE.md#architecture) describes the path through the layers.
+
+Copy it for your first domain. Once your first section works, delete it:
+
+```sh
+rm -r src/runtime/*/*/events src/runtime/server/client/demo src/runtime/server/middleware/defineDemo.ts \
+  src/runtime/shared/tokens/events.ts src/runtime/shared/page-types/eventDetail.pagetype.ts \
+  src/runtime/app/plugins/pageTypes.ts test/events.test.ts
+```
+
+Then remove `page_event`, `section_events` and `query_events` from `playground/fixtures/laioutrrc.json`.
+
 ## Linting and Formatting
 
 We use ESLint and Prettier to lint and format the code. This repository contains opinionated configurations for both tools. You can, of course, replace them with your own configurations.
@@ -53,7 +67,7 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for logging through evlog, short comments, and awaited promises.
+- `pnpm lint` — ESLint with larrylint, plus rules for logging through evlog, short comments, awaited promises, thin sections, shared schema fields and CSS layers.
 - `pnpm lint:format` — Prettier.
 - `pnpm lint:css` — Stylelint.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.

@@ -41,7 +41,7 @@
         ]
       },
       { "name": "tokens", "patterns": ["src/runtime/shared/tokens/*.ts"] },
-      { "name": "page-types", "patterns": ["src/runtime/shared/pageTypes/*.pagetype.ts"] },
+      { "name": "page-types", "patterns": ["src/runtime/shared/page-types/*.pagetype.ts"] },
       { "name": "shared-utils", "patterns": ["src/runtime/shared/utils/*/*.ts"] }
     ],
     "rules": [

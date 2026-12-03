@@ -1,18 +1,10 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type -- the option and runtime config interfaces start empty for the app to fill */
-import { addServerScanDir, createResolver, defineNuxtModule, installModule, useLogger } from '@nuxt/kit';
+import { addPlugin, addServerScanDir, createResolver, defineNuxtModule, installModule, resolveFiles } from '@nuxt/kit';
 import { defu } from 'defu';
-import { z } from 'zod';
+import { applyRuntimeConfigTypes, applyTypeScriptConfig } from './setup/config';
+import { setupEvlog } from './setup/evlog';
 import { registerLaioutrApp } from '@laioutr-core/kit';
-import type { Nuxt } from '@nuxt/schema';
 import { name, version } from '../package.json';
-
-const logLevel = z
-  .enum(['debug', 'info', 'warn', 'error'])
-  .default('info')
-  .catch(({ input }) => {
-    useLogger(name).warn(`LOG_LEVEL "${String(input)}" is not debug, info, warn or error, so evlog logs from info.`);
-    return 'info';
-  });
 
 /**
  * The options the module adds to the nuxt.config.ts.
@@ -49,7 +41,7 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.options.runtimeConfig.public[name] = defu(nuxt.options.runtimeConfig.public[name] as Parameters<typeof defu>[0], {});
 
     // Apply runtime config types for this module
-    applyRuntimeConfigTypes(nuxt);
+    applyRuntimeConfigTypes(nuxt, resolve);
 
     // Setup TypeScript configuration for the module during development.
     // This makes type checking respect server and client separation within the module.
@@ -65,11 +57,11 @@ export default defineNuxtModule<ModuleOptions>({
 
     addServerScanDir(resolveRuntimeModule('server/nitro'));
 
-    await installModule('evlog/nuxt', {
-      env: { service: name },
-      minLevel: logLevel.parse(process.env.LOG_LEVEL),
-      exclude: ['/favicon.ico', '/robots.txt', '/api/_nuxt_icon/**', '/_nuxt/**', '/_ipx/**', '/__nuxt_devtools__/**', '/.well-known/**'],
-    });
+    for (const plugin of await resolveFiles(resolveRuntimeModule('app/plugins'), ['*.{ts,js}', '!*.{d,test}.ts'])) {
+      addPlugin(plugin, { append: true });
+    }
+
+    await setupEvlog();
 
     // Install peer-dependency modules only on prepare-step.
     // This makes auto-imports and import-aliases work. Remove any modules you might not need.
@@ -90,49 +82,3 @@ export default defineNuxtModule<ModuleOptions>({
     // Add server-only imports, etc.
   },
 });
-
-const applyRuntimeConfigTypes = (nuxt: Nuxt) => {
-  const { resolve } = createResolver(import.meta.url);
-  const typed = (config: unknown, type: string) => ({
-    ...(config as Record<string, unknown>),
-    $schema: { tsType: `import(${JSON.stringify(resolve('./module'))}).${type}` },
-  });
-
-  nuxt.hook('app:templates', (app) => {
-    const index = app.templates.findIndex((template) => template.filename === 'types/schema.d.ts');
-    const schema = app.templates[index];
-    const getContents = schema?.getContents;
-    if (!schema || !getContents) return;
-    app.templates[index] = {
-      ...schema,
-      getContents: (data) => {
-        const { runtimeConfig } = data.nuxt.options;
-        const options = Object.create(data.nuxt.options, {
-          runtimeConfig: {
-            value: {
-              ...runtimeConfig,
-              [name]: typed(runtimeConfig[name], 'RuntimeConfigModulePrivate'),
-              public: { ...runtimeConfig.public, [name]: typed(runtimeConfig.public[name], 'RuntimeConfigModulePublic') },
-            },
-          },
-        });
-        return getContents({ ...data, nuxt: Object.create(data.nuxt, { options: { value: options } }) });
-      },
-    };
-  });
-};
-
-const applyTypeScriptConfig = (nuxt: Nuxt, resolve: (...path: string[]) => string) => {
-  if (nuxt.options._prepare && nuxt.options.rootDir === resolve('..')) {
-    const serverRuntime = resolve('./runtime/server');
-    nuxt.hook('prepare:types', ({ tsConfig }) => {
-      tsConfig.exclude = [...(tsConfig.exclude ?? []), serverRuntime, resolve('../playground')];
-    });
-    nuxt.hook('nitro:init', (nitro) => {
-      nitro.hooks.hook('types:extend', ({ tsConfig }) => {
-        if (!tsConfig) return;
-        tsConfig.include = [...(tsConfig.include ?? []).filter((path) => !path.endsWith('**/*')), serverRuntime];
-      });
-    });
-  }
-};

@@ -9,7 +9,7 @@
   ],
   "project": ["src/**/*.{ts,vue}", "test/**/*.{ts,vue}", "playground/**/*.{ts,vue}"],
   "ignore": ["**/.nuxt/**"],
-  "ignoreDependencies": ["@laioutr-core/canonical-types"],
+  "ignoreDependencies": ["@laioutr-core/canonical-types", "@laioutr-core/ui", "@laioutr-core/ui-kit"],
   "commitlint": {
     "config": ["dev-ops/commitlint.config.cjs"]
   },
