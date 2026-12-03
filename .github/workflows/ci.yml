@@ -191,6 +191,9 @@ jobs:
       - name: Package checks
         run: pnpm run lint:package
 
+      - name: Test the built package
+        run: pnpm run test:package
+
   workflows:
     runs-on: ubuntu-latest
     steps:

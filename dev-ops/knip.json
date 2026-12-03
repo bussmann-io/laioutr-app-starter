@@ -15,6 +15,6 @@
   },
   "vitest": {
     "config": [],
-    "entry": ["{src,test}/**/*.test.ts", "dev-ops/**/*.test.mjs"]
+    "entry": ["src/**/*.test.ts", "test/*.ts", "dev-ops/**/*.test.mjs"]
   }
 }

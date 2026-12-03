@@ -14,6 +14,27 @@ const consolaImport = {
   message: `consola skips evlog's wide events. ${logWith}`,
 };
 
+const dataFunctions = [
+  'fetchAction',
+  'invalidateOrchestrQueries',
+  'useAsyncData',
+  'useEntityQuery',
+  'useFetch',
+  'useFetchAction',
+  'useLazyAsyncData',
+  'useLazyFetch',
+  'useMutation',
+  'useMutationAction',
+  'useOrchestrStore',
+  'useQuery',
+  'useQueryAction',
+  'useQueryCache',
+];
+
+const inComposable = 'Load and change data in a composable under composables/<domain>/. The component only shows it.';
+
+const silentCatch = ':not(:has(ThrowStatement)):not(:has(CallExpression[callee.property.name=/^(warn|error)$/]))';
+
 const named = (files, message) => ({ files, rules: { 'no-restricted-syntax': ['error', { selector: 'Program', message }] } });
 
 export default [
@@ -42,14 +63,36 @@ export default [
     },
   },
   {
-    files: ['src/runtime/app/**/*.vue'],
-    rules: { 'vue/enforce-style-attribute': ['error', { allow: ['plain'] }] },
-  },
-  {
     files: ['src/runtime/**/*.{ts,vue}'],
     rules: {
       'no-restricted-globals': ['error', consoleGlobal],
       'no-restricted-syntax': ['error', consolaImport],
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unsafe-type-assertion': 'error',
+    },
+  },
+  {
+    files: ['src/runtime/app/**/*.vue'],
+    rules: {
+      'vue/enforce-style-attribute': ['error', { allow: ['plain'] }],
+      'no-restricted-globals': [
+        'error',
+        consoleGlobal,
+        ...['fetch', '$fetch', ...dataFunctions].map((name) => ({ name, message: inComposable })),
+      ],
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [{ name: '#imports', importNames: dataFunctions, allowTypeImports: true, message: inComposable }],
+          patterns: [
+            {
+              allowTypeImports: true,
+              regex: '^(?!#ui-kit/).*/[A-Z]\\w+(Sheet|Drawer|Dialog|Modal|Overlay)\\.vue$',
+              message: 'This opens on a click. Load it with defineAsyncComponent(() => import()), so pages do not ship it up front.',
+            },
+          ],
+        },
+      ],
     },
   },
   {
@@ -100,6 +143,10 @@ export default [
         {
           selector: "ImportDeclaration[source.value='#imports'] > ImportSpecifier[imported.name=/^(createError|useLogger)$/]",
           message: '#imports can resolve this to h3 or another logger. Import createError from evlog and useLogger from evlog/nitro.',
+        },
+        {
+          selector: `CatchClause${silentCatch}, CallExpression[callee.property.name='catch'] > :function${silentCatch}`,
+          message: 'This catch hides the error. Log it with useLogger(event).warn() or throw it again.',
         },
       ],
     },

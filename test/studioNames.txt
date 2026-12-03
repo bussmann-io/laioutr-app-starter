@@ -1,0 +1,22 @@
+BlockEventCard
+BlockEventCard.event (query)
+SectionEventDetail
+SectionEventDetail.event (query)
+SectionEventDetail.registerText (text)
+SectionEventDetail.registeredText (text)
+SectionEventDetail.fullText (text)
+SectionEventDetail.background (select)
+SectionEventDetail.customBackground (color)
+SectionEventDetail.margin (select)
+SectionEventDetail.padding (select)
+SectionEventList
+SectionEventList.heading (text)
+SectionEventList.events (query)
+SectionEventList.background (select)
+SectionEventList.customBackground (color)
+SectionEventList.margin (select)
+SectionEventList.padding (select)
+my-laioutr-app/event-detail
+my-laioutr-app/events/list
+my-laioutr-app/events/by-slug
+my-laioutr-app/events/register

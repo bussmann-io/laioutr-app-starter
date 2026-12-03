@@ -37,6 +37,7 @@
     "rc:fetch": "laioutr rc fetch",
     "test": "vitest run",
     "test:mutation": "stryker run dev-ops/stryker.config.mjs",
+    "test:package": "E2E_MODULE=../../../dist/module.mjs vitest run --project e2e",
     "test:types": "vue-tsc --noEmit && vue-tsc --noEmit -p src/runtime/server && cd playground && vue-tsc --noEmit",
     "test:watch": "vitest watch"
   },

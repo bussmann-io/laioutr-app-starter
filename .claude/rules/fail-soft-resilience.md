@@ -57,7 +57,7 @@ Rollup `node_modules` resolve error).
 ## Boundaries
 
 - Fail-soft is not error-swallowing. A bare `catch {}` without a fallback value and a
-  warning fails review.
+  warning fails review. On the server, ESLint rejects a `catch` that neither logs nor throws.
 - Where a fallback would _corrupt_ (wrong prices, wrong redirects to the homepage,
   wrong legal state), the correct policy is validate-early with a clear, attributed
   error — not a guess.

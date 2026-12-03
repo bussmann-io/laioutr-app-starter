@@ -1,7 +1,7 @@
 {
   "version": 6,
   "laioutr": {},
-  "config": {},
+  "config": { "pageChunks": true },
   "apps": [
     {
       "name": "@laioutr-app/ui",

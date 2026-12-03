@@ -70,7 +70,8 @@ checks this.
 **Imports between these folders:**
 
 - Sections and blocks render components. Sections never import blocks, blocks never import sections.
-- Components import only types from tokens. Composables run the queries and actions.
+- Components import only types from tokens. Composables run the queries and actions, so ESLint rejects
+  `useMutationAction`, `useFetch`, `$fetch` and the like in every `.vue` file.
 - Handlers get API clients from the builders in `middleware/`, never from `client/`.
 - A domain uses another domain only through its tokens and composables. `pnpm lint:deps` checks this.
 
@@ -89,7 +90,8 @@ and `server/nitro/` load on their own, without an entry in `module.ts`:
 5. `SectionEventList.vue` gets the events through its `query` field and hands them to `EventList.vue`.
 6. `useEventRegistration.ts` runs the action and turns its result into the state of the form.
 
-Types come from the token all the way to the component. No step needs a cast.
+Types come from the token all the way to the component. No step needs a cast, and ESLint rejects `any`
+and narrowing casts in `src/runtime/`.
 
 **Orchestr handler types**, by filename suffix under `src/runtime/server/orchestr/<domain>/`:
 
@@ -186,6 +188,15 @@ A section or block holds its schema and passes the data on. ESLint allows it 60 
   split one.
 - Styles sit in `@layer lui-components`, without `scoped`. The root class is the file name in kebab-case,
   so `EventList.vue` has `.event-list`.
+- Whatever opens on a click is named `…Sheet`, `…Drawer`, `…Dialog`, `…Modal` or `…Overlay` and loads with
+  `defineAsyncComponent(() => import('./EventSheet.vue'))`. ESLint rejects the static import.
+- With `pageChunks` on, a section's code loads only on the page types that use it. Code that runs on
+  import, outside the definition, keeps the section in the entry chunk. `pnpm dev` lists such files.
+
+**Never rename what Studio has stored.** Every page keeps the names of its sections, blocks, slots, fields
+and queries. A renamed one leaves the page without that section or text. `studioNames.test.ts` compares
+them with `test/studioNames.txt`. After adding names, run
+`pnpm vitest run -u src/runtime/app/studioNames.test.ts` and commit the list.
 
 Do not write Vue component tests — no mounting, no Vue Test Utils, no component snapshots — unless
 explicitly asked. Tests for composables, helpers and pure logic are wanted.

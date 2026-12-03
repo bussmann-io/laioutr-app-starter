@@ -40,6 +40,7 @@ Requires Node.js 22.12 or newer and pnpm 10 or newer. The committed `.npmrc` map
 3. `pnpm rc:fetch -p <organization slug>/<project slug> -s <project secret key>` — writes `laioutrrc.json` with your project's configuration. Until then, the playground runs on placeholder content from `playground/fixtures/laioutrrc.json`.
    The playground installs every app listed in its `apps`, so add the ones your project uses besides `@laioutr-app/ui`: `pnpm add -D <package>`.
 4. `pnpm dev` — starts the playground on http://localhost:3000.
+5. Set `"pageChunks": true` in your project's environment config. It is off by default, and without it every page loads the code of every section.
 
 That's it! You can now use My Laioutr App in your [Laioutr Frontend](https://laioutr.com) ✨
 
@@ -57,7 +58,7 @@ rm -r src/runtime/*/*/events src/runtime/server/client/demo src/runtime/server/m
   src/runtime/app/plugins/pageTypes.ts test/events.test.ts
 ```
 
-Then remove `page_event`, `section_events` and `query_events` from `playground/fixtures/laioutrrc.json`.
+Then remove `page_event`, `section_events` and `query_events` from `playground/fixtures/laioutrrc.json`, and run `pnpm vitest run -u src/runtime/app/studioNames.test.ts`.
 
 ## Linting and Formatting
 
@@ -67,14 +68,15 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for logging through evlog, short comments, awaited promises, thin sections, shared schema fields and CSS layers.
+- `pnpm lint` — ESLint with larrylint, plus rules for file names, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no silent `catch` on the server, logging through evlog, short comments and awaited promises.
 - `pnpm lint:format` — Prettier.
 - `pnpm lint:css` — Stylelint.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
 - `pnpm lint:deps` — unused code (knip), import cycles and imports from other domains (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
 - `pnpm test:types` — vue-tsc.
-- `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`.
+- `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`. The `nuxt` group also fails when a name is gone that Studio may have stored, such as a section or a schema field.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
+- `pnpm test:package` — the `e2e` group with the built module instead of the source. Run `pnpm prepack` first.
 - `pnpm test:mutation` — Stryker on `src/runtime`. CI runs it on every PR and push to `main`, and reuses earlier results for unchanged code.
 
 CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.

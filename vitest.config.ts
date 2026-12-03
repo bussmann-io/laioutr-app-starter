@@ -25,6 +25,7 @@ export default defineConfig({
           name: 'e2e',
           include: ['test/**/*.test.ts'],
           environment: 'node',
+          globalSetup: './test/removeBuilds.ts',
         },
       },
     ],
