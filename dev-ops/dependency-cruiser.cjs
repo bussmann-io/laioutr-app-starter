@@ -1,5 +1,15 @@
+const domain = '^src/runtime/(?:app/(?:sections|blocks|components|composables)|server/(?:orchestr|mappers|utils)|shared/utils)/([^/]+)/';
+const domainPrivate = '^src/runtime/(?:app/components|server/(?:mappers|utils)|shared/utils)/';
+
 module.exports = {
   forbidden: [
+    {
+      name: 'no-cross-domain',
+      comment: "This file belongs to another domain. Use that domain's tokens or composables, or move the code to common/.",
+      severity: 'error',
+      from: { path: domain },
+      to: { path: domainPrivate, pathNot: `${domainPrivate}(?:$1|common)/` },
+    },
     {
       name: 'no-circular',
       severity: 'error',

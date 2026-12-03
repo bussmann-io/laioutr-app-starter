@@ -19,16 +19,63 @@ pnpm test:types                            # vue-tsc over the module and the pla
 pnpm vitest run src/path/to/file.test.ts   # a single suite
 ```
 
-knip, dependency-cruiser, jscpd, Stryker and commitlint keep their configs in `dev-ops/`. Only the
-`package.json` scripts and the git hooks pass those paths, so a bare `pnpm exec knip` runs without its
-config. Use `pnpm lint:deps`, `pnpm test:mutation` and the other scripts instead.
+fallow, knip, dependency-cruiser, jscpd, Stryker and commitlint keep their configs in `dev-ops/`.
+Only the `package.json` scripts and the git hooks pass those paths, so a bare `pnpm exec knip` runs
+without its config. Use `pnpm lint:deps`, `pnpm test:mutation` and the other scripts instead.
 
 ## Architecture
 
-`src/module.ts` is the Nuxt module entry: it registers runtime config, server routes, public assets
-and page types, and hands the Orchestr directory to `registerLaioutrApp`.
+Every file under `src/` has a fixed place and name. `pnpm lint:structure` rejects everything else,
+before each commit and in CI. If a project needs another folder, add it to `dev-ops/fallow.json` and
+to this list in the same pull request.
 
-**Orchestr handler types**, by filename suffix under `src/runtime/server/orchestr/<entity>/`:
+```
+src/
+  module.ts                                registers folders and options, no feature code
+  globalExtensions.ts                      type augmentations
+  setup/*.ts                               build-time setup of other Nuxt modules
+  runtime/app/
+    sections/<domain>/Section*.vue
+    blocks/<domain>/Block*.vue
+    components/<domain>/*.vue
+    composables/<domain>/use*.ts
+    shared-fields/*.ts                     schema fields that several sections or blocks use
+    plugins/*.ts
+    assets/*.css
+    public/app-<name>/**
+  runtime/server/
+    orchestr/<domain>/*.<type>.ts          handlers, lowercase names such as by-slug.query.ts
+    orchestr/plugins/*.ts                  Nitro plugins
+    mappers/<domain>/*.ts                  turn backend data into the shape of a token
+    utils/<domain>/*.ts
+    middleware/define*.ts                  Orchestr builders that put API clients into the context
+    client/<service>/*.ts                  API clients and their generated types
+    nitro/api/app-<name>/**                fetch and redirect endpoints
+    nitro/routes/webhooks/app-<name>/**    signed deliveries from other services
+    nitro/middleware/*.ts                  request middleware
+  runtime/shared/
+    tokens/*.ts
+    pageTypes/*.pagetype.ts
+    utils/<domain>/*.ts                    functions without state, for both sides
+```
+
+- `<domain>` is a topic such as `events`, spelled the same in every folder. Code that belongs to no
+  topic goes to the domain `common`.
+- `<service>` is the external system a client talks to, such as `shopware`.
+- `<name>` is the app segment of the package name.
+
+**Imports between these folders:**
+
+- Sections and blocks render components. Sections never import blocks, blocks never import sections.
+- Components import only types from tokens. Composables run the queries and actions.
+- Handlers get API clients from the builders in `middleware/`, never from `client/`.
+- A domain uses another domain only through its tokens and composables. `pnpm lint:deps` checks this.
+
+A function without state goes to `shared/utils/`, so there is no `app/utils/`. Nitro loads
+`server/nitro/` on its own: `nitro/api/app-<name>/cart.get.ts` answers `GET /api/app-<name>/cart`
+without an entry in `module.ts`.
+
+**Orchestr handler types**, by filename suffix under `src/runtime/server/orchestr/<domain>/`:
 
 - `*.query.ts` — fetch and return entity IDs
 - `*.link.ts` — relationships between entities
@@ -44,16 +91,24 @@ them — a shape that feels wrong belongs upstream, not patched locally.
 
 ### Paths the app owns
 
-Every URL an app owns is namespaced under `/app-<name>/`, where `<name>` is the app segment of the
-package name — public assets (`src/runtime/app/public/app-<name>/…`), server routes, and any page it
-registers. An app shares one origin with the project's editor-created content pages and every other
-installed app, so an un-namespaced path collides.
+Every URL an app owns carries `app-<name>`, where `<name>` is the app segment of the package name.
+An app shares one origin with the project's editor-created content pages and every other installed
+app, so any other path can collide.
+
+- `/app-<name>/…` — public assets and pages. The same for every visitor, open to crawlers.
+- `/api/app-<name>/…` — fetch endpoints, and redirects such as an OAuth callback or a checkout
+  handoff.
+- `/webhooks/app-<name>/…` — signed deliveries from another service's server. The path is public even
+  on a password-protected host, so verify the signature over the raw body before parsing it.
+
+The platform sets no cache header on any of them. A redirect endpoint or a per-visitor `GET` must
+never reach a shared cache.
 
 Two hard don'ts:
 
-1. **Never route a browser navigation through `/api/laioutr/*`.** frontend-core gates that namespace
-   behind the project secret; a link click or redirect sends no such header and gets a 401. Reserve
-   it for authenticated JSON endpoints the app's own code calls with the secret.
+1. **Never register a route under `/api/laioutr/*`, `/api/orchestr/*` or `/api/frontend/*`**, and never
+   send a browser to `/api/laioutr/*`. frontend-core gates it behind the project secret; a link click
+   or redirect sends no such header and gets a 401.
 2. **Never use a bare top-level path** (`/checkout`, `/cart`) — it collides with content slugs.
 
 ### Nitro and Nuxt hooks

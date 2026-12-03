@@ -49,14 +49,15 @@ You can find a thorough guide on getting started with Laioutr development in our
 
 We use ESLint and Prettier to lint and format the code. This repository contains opinionated configurations for both tools. You can, of course, replace them with your own configurations.
 
-The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint), which checks Laioutr-specific rules like the split between app and server code, orchestr handlers, and section and block schemas. `pnpm lint` and your editor report them next to the others.
+The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint), which checks Laioutr-specific rules like the split between app and server code, orchestr handlers, and section and block schemas. `pnpm lint` and your editor report them next to the others. When you install a large browser package, add it to `larrylint.heavyPackages` in `package.json`, so sections, blocks and plugins have to load it with `import()`.
 
 Every check runs in CI:
 
 - `pnpm lint` — ESLint with larrylint, plus rules for logging through evlog, short comments, and awaited promises.
 - `pnpm lint:format` — Prettier.
 - `pnpm lint:css` — Stylelint.
-- `pnpm lint:deps` — unused code (knip), import cycles (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
+- `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
+- `pnpm lint:deps` — unused code (knip), import cycles and imports from other domains (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
 - `pnpm test:types` — vue-tsc.
 - `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
@@ -64,7 +65,7 @@ Every check runs in CI:
 
 CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.
 
-Git hooks run the fast checks. Before a commit, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` runs. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
+Git hooks run the fast checks. Before a commit, `pnpm lint:structure` runs, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` runs. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
 
 The configs of tools that only run from scripts live in `dev-ops/`. The scripts pass their paths, so run those tools through `pnpm run`.
 

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type -- the option and runtime config interfaces start empty for the app to fill */
-import { createResolver, defineNuxtModule, installModule, useLogger } from '@nuxt/kit';
+import { addServerScanDir, createResolver, defineNuxtModule, installModule, useLogger } from '@nuxt/kit';
 import { defu } from 'defu';
 import { z } from 'zod';
 import { registerLaioutrApp } from '@laioutr-core/kit';
@@ -62,6 +62,8 @@ export default defineNuxtModule<ModuleOptions>({
       sections: [resolveRuntimeModule('app/sections')],
       blocks: [resolveRuntimeModule('app/blocks')],
     });
+
+    addServerScanDir(resolveRuntimeModule('server/nitro'));
 
     await installModule('evlog/nuxt', {
       env: { service: name },

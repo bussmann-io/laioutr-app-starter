@@ -28,9 +28,10 @@
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
     "lint": "eslint .",
     "lint:css": "stylelint \"**/*.{css,vue}\" --allow-empty-input",
-    "lint:deps": "knip --config dev-ops/knip.json && depcruise --config dev-ops/dependency-cruiser.cjs src && jscpd --config dev-ops/jscpd.json src playground test && fallow health --complexity",
+    "lint:deps": "knip --config dev-ops/knip.json && depcruise --config dev-ops/dependency-cruiser.cjs --output-type err-long src && jscpd --config dev-ops/jscpd.json src playground test && fallow health --complexity",
     "lint:format": "prettier --check .",
     "lint:package": "publint && attw --pack . --profile esm-only",
+    "lint:structure": "fallow architecture --config dev-ops/fallow.json --quiet || (echo 'Allowed places, names and imports: see Architecture in CLAUDE.md' && exit 1)",
     "prepack": "nuxt-module-build build",
     "prepare": "husky",
     "rc:fetch": "laioutr rc fetch",
@@ -116,5 +117,18 @@
   "engines": {
     "node": ">=22.12.0",
     "pnpm": ">=10.15.0"
+  },
+  "larrylint": {
+    "heavyPackages": [
+      "algoliasearch",
+      "chart.js",
+      "cropperjs",
+      "gsap",
+      "hls.js",
+      "leaflet",
+      "posthog-js",
+      "three",
+      "video.js"
+    ]
   }
 }

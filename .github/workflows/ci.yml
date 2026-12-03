@@ -58,6 +58,9 @@ jobs:
       - name: Stylelint
         run: pnpm run lint:css
 
+      - name: Folders, names and imports
+        run: pnpm run lint:structure
+
       - name: Unused code, cycles, duplicates, complexity
         run: pnpm run lint:deps
 

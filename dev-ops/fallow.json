@@ -1,0 +1,65 @@
+{
+  "$schema": "../node_modules/fallow/schema.json",
+  "minimumVersion": "3.34.0",
+  "boundaries": {
+    "coverage": {
+      "requireAllFiles": true,
+      "allowUnmatched": [
+        "*",
+        "{dev-ops,playground,test}/**",
+        "src/*.ts",
+        "src/setup/*.ts",
+        "src/**/*.test.ts",
+        "src/runtime/app/assets/*.css",
+        "src/runtime/app/public/app-*/**"
+      ]
+    },
+    "zones": [
+      { "name": "sections", "patterns": ["src/runtime/app/sections/*/Section*.vue"] },
+      { "name": "blocks", "patterns": ["src/runtime/app/blocks/*/Block*.vue"] },
+      { "name": "components", "patterns": ["src/runtime/app/components/*/*.vue"] },
+      { "name": "composables", "patterns": ["src/runtime/app/composables/*/use*.ts"] },
+      { "name": "shared-fields", "patterns": ["src/runtime/app/shared-fields/*.ts"] },
+      { "name": "app-plugins", "patterns": ["src/runtime/app/plugins/*.ts"] },
+      {
+        "name": "orchestr",
+        "patterns": [
+          "src/runtime/server/orchestr/*/[a-z]*.{query,link,resolver,action,template,page-index}.ts",
+          "src/runtime/server/orchestr/plugins/*.ts"
+        ]
+      },
+      { "name": "mappers", "patterns": ["src/runtime/server/mappers/*/*.ts"] },
+      { "name": "server-utils", "patterns": ["src/runtime/server/utils/*/*.ts"] },
+      { "name": "middleware", "patterns": ["src/runtime/server/middleware/define*.ts"] },
+      { "name": "client", "patterns": ["src/runtime/server/client/*/*.ts"] },
+      {
+        "name": "nitro",
+        "patterns": [
+          "src/runtime/server/nitro/api/app-*/**/*.ts",
+          "src/runtime/server/nitro/routes/webhooks/app-*/**/*.ts",
+          "src/runtime/server/nitro/middleware/*.ts"
+        ]
+      },
+      { "name": "tokens", "patterns": ["src/runtime/shared/tokens/*.ts"] },
+      { "name": "page-types", "patterns": ["src/runtime/shared/pageTypes/*.pagetype.ts"] },
+      { "name": "shared-utils", "patterns": ["src/runtime/shared/utils/*/*.ts"] }
+    ],
+    "rules": [
+      { "from": "sections", "allow": ["components", "composables", "shared-fields", "tokens", "shared-utils"] },
+      { "from": "blocks", "allow": ["components", "composables", "shared-fields", "tokens", "shared-utils"] },
+      { "from": "components", "allow": ["composables", "shared-utils"], "allowTypeOnly": ["tokens"] },
+      { "from": "composables", "allow": ["tokens", "shared-utils"] },
+      { "from": "shared-fields", "allow": ["tokens"] },
+      { "from": "app-plugins", "allow": ["composables", "page-types", "tokens", "shared-utils"] },
+      { "from": "orchestr", "allow": ["middleware", "mappers", "server-utils", "page-types", "tokens", "shared-utils"] },
+      { "from": "mappers", "allow": ["server-utils", "tokens", "shared-utils"], "allowTypeOnly": ["client"] },
+      { "from": "server-utils", "allow": ["tokens", "shared-utils"], "allowTypeOnly": ["client"] },
+      { "from": "middleware", "allow": ["client", "server-utils", "shared-utils"] },
+      { "from": "client", "allow": ["shared-utils"], "allowTypeOnly": ["tokens"] },
+      { "from": "nitro", "allow": ["client", "mappers", "server-utils", "tokens", "shared-utils"] },
+      { "from": "tokens", "allow": ["shared-utils"] },
+      { "from": "page-types", "allow": ["tokens"] },
+      { "from": "shared-utils", "allow": ["tokens"] }
+    ]
+  }
+}
