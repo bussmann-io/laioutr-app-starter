@@ -55,10 +55,10 @@ Copy it for your first domain. Once your first section works, delete it:
 ```sh
 rm -r src/runtime/*/*/events src/runtime/server/client/demo src/runtime/server/middleware/defineDemo.ts \
   src/runtime/shared/tokens/events.ts src/runtime/shared/page-types/eventDetail.pagetype.ts \
-  src/runtime/app/plugins/pageTypes.ts test/events.test.ts
+  src/runtime/app/plugins/pageTypes.ts
 ```
 
-Then remove `page_event`, `section_events` and `query_events` from `playground/fixtures/laioutrrc.json`, and run `pnpm vitest run -u src/runtime/app/studioNames.test.ts`.
+Then remove the events block from `test/basic.test.ts`, and `page_event`, `section_events` and `query_events` from `playground/fixtures/laioutrrc.json`. Finish with `pnpm vitest run -u src/runtime/app/studioNames.test.ts`.
 
 ## Linting and Formatting
 
