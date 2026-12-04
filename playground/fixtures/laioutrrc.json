@@ -56,7 +56,7 @@
               "id": "query_events",
               "createdAt": "2026-01-01T00:00:00.000Z",
               "updatedAt": "2026-01-01T00:00:00.000Z",
-              "token": "my-laioutr-app/events/list",
+              "token": "my-app/events/list",
               "inputRules": {},
               "studio": {
                 "label": "Events"
@@ -133,7 +133,7 @@
     },
     "page_event": {
       "id": "page_event",
-      "type": "my-laioutr-app/event-detail",
+      "type": "my-app/event-detail",
       "path": "/events/:slug",
       "queries": {
         "query_event": {
@@ -142,7 +142,7 @@
           "updatedAt": "2026-01-01T00:00:00.000Z",
           "alias": "event",
           "urlAlias": "_",
-          "token": "my-laioutr-app/events/by-slug",
+          "token": "my-app/events/by-slug",
           "inputRules": {
             "slug": {
               "var": "route.params.slug"

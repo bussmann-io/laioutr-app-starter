@@ -16,7 +16,7 @@ SectionEventList.background (select)
 SectionEventList.customBackground (color)
 SectionEventList.margin (select)
 SectionEventList.padding (select)
-my-laioutr-app/event-detail
-my-laioutr-app/events/list
-my-laioutr-app/events/by-slug
-my-laioutr-app/events/register
+my-app/event-detail
+my-app/events/list
+my-app/events/by-slug
+my-app/events/register

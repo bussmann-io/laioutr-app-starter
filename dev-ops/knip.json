@@ -7,7 +7,7 @@
     "playground/**/*.{ts,vue}",
     "test/fixtures/**/*.{ts,vue}"
   ],
-  "project": ["src/**/*.{ts,vue}", "test/**/*.{ts,vue}", "playground/**/*.{ts,vue}"],
+  "project": ["src/**/*.{ts,vue}", "!src/runtime/app/studioNames.test.ts", "test/**/*.{ts,vue}", "playground/**/*.{ts,vue}"],
   "ignore": ["**/.nuxt/**"],
   "ignoreDependencies": ["@laioutr-core/canonical-types", "@laioutr-core/ui", "@laioutr-core/ui-kit"],
   "commitlint": {
@@ -15,6 +15,6 @@
   },
   "vitest": {
     "config": [],
-    "entry": ["src/**/*.test.ts", "test/*.ts", "dev-ops/**/*.test.mjs"]
+    "entry": ["src/**/*.test.ts", "!src/runtime/app/studioNames.test.ts", "test/*.ts", "dev-ops/**/*.test.mjs"]
   }
 }

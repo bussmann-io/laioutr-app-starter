@@ -3,8 +3,12 @@ Get your module up and running quickly.
 
 Find and replace all on all files (CMD+SHIFT+F):
 - Name: My Laioutr App
-- Package name: my-laioutr-app
 - Description: My new Laioutr App
+- Slug of your Laioutr organization: my-org
+- Short name of the app: my-app
+
+The package is then called `@laioutr-org/<organization>__<app>`. Names of queries, actions and page types
+start with the short name. Every page in Studio stores it, so do not change it later.
 -->
 
 # My Laioutr App
@@ -20,7 +24,7 @@ My new [Laioutr](https://laioutr.com) App for doing amazing things using Nuxt.
 See [laioutr.com](https://laioutr.com) for more information about Laioutr.
 
 - [✨ &nbsp;Release Notes](/CHANGELOG.md)
-  <!-- - [🏀 Online playground](https://stackblitz.com/github/your-org/my-laioutr-app?file=playground%2Fapp.vue) -->
+  <!-- - [🏀 Online playground](https://stackblitz.com/github/my-org/my-app?file=playground%2Fapp.vue) -->
   <!-- - [📖 &nbsp;Documentation](https://example.com) -->
 
 ## Features
@@ -48,21 +52,27 @@ You can find a thorough guide on getting started with Laioutr development in our
 
 ## The example
 
-`pnpm dev` shows a list of events on the start page. It comes from the example domain `events`, which has the files a domain usually needs. The data comes from `demo`, a made-up API with fixed records, so it runs without a network. [CLAUDE.md](CLAUDE.md#architecture) describes the path through the layers.
+Until you run `pnpm rc:fetch`, `pnpm dev` shows a list of events on the start page. To see it again later, move `laioutrrc.json` aside. The list comes from the example domain `events`, which has the files a domain usually needs. The data comes from `demo`, a made-up API with fixed records, so it runs without a network. [CLAUDE.md](CLAUDE.md#architecture) describes the path through the layers.
 
-Copy it for your first domain. Once your first section works, delete it:
+Copy it for your first domain, then delete it before you push. Until then, `pnpm lint:deps` reports your copy as duplicated code.
 
 ```sh
 rm -r src/runtime/*/*/events src/runtime/server/client/demo src/runtime/server/middleware/defineDemo.ts \
-  src/runtime/shared/tokens/events.ts src/runtime/shared/page-types/eventDetail.pagetype.ts \
-  src/runtime/app/plugins/pageTypes.ts
+  src/runtime/shared/tokens/events.ts src/runtime/shared/page-types/eventDetail.pagetype.ts
 ```
 
-Then remove the events block from `test/basic.test.ts`, and `page_event`, `section_events` and `query_events` from `playground/fixtures/laioutrrc.json`. Finish with `pnpm vitest run -u src/runtime/app/studioNames.test.ts`.
+Then remove what still names it:
+
+- `EventDetailPage` in `src/runtime/app/plugins/pageTypes.ts`. Delete the file only if its list is empty then.
+- the events block in `test/basic.test.ts`
+- `page_event`, `section_events` and `query_events` in `playground/fixtures/laioutrrc.json`
+- this section, and the one about `events` in [CLAUDE.md](CLAUDE.md#architecture)
+
+Finish with `pnpm vitest run -u src/runtime/app/studioNames.test.ts`.
 
 ## Linting and Formatting
 
-We use ESLint and Prettier to lint and format the code. This repository contains opinionated configurations for both tools. You can, of course, replace them with your own configurations.
+ESLint and Prettier lint and format the code. The rules are strict on purpose, so every app made from this template has the same structure.
 
 The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint), which checks Laioutr-specific rules like the split between app and server code, orchestr handlers, and section and block schemas. `pnpm lint` and your editor report them next to the others. When you install a large browser package, add it to `larrylint.heavyPackages` in `package.json`, so sections, blocks and plugins have to load it with `import()`.
 
@@ -96,13 +106,15 @@ import { useLogger } from 'evlog/nitro';
 export default defineOrchestr.queryHandler(ProductQuery, async ({ input, event }) => {
   useLogger(event).set({ product: { id: input.id } });
   throw createError({
-    message: 'Product not found',
-    status: 404,
-    why: 'The shop has no product with this id',
-    fix: 'Check the id in Studio',
+    message: 'The shop did not answer',
+    status: 502,
+    why: 'The product API took longer than 10 seconds',
+    fix: 'Check the status page of the shop',
   });
 });
 ```
+
+A query that finds nothing is not an error, so it returns `notFound()`. On a detail page the visitor then gets a 404. A thrown error gives them an empty page with status 200.
 
 `LOG_LEVEL` (`debug`, `info`, `warn` or `error`, default `info`) sets the lowest level that is logged. ESLint rejects `console`, `consola` and h3's `createError` in `src/runtime`.
 
@@ -173,12 +185,12 @@ Follow the [setup guide](https://docs.laioutr.com/getting-started/next-steps/loc
 
 <!-- Badges -->
 
-[npm-version-src]: https://img.shields.io/npm/v/my-laioutr-app/latest.svg?style=flat&colorA=020420&colorB=00DC82
-[npm-version-href]: https://npmjs.com/package/my-laioutr-app
-[npm-downloads-src]: https://img.shields.io/npm/dm/my-laioutr-app.svg?style=flat&colorA=020420&colorB=00DC82
-[npm-downloads-href]: https://npm.chart.dev/my-laioutr-app
-[license-src]: https://img.shields.io/npm/l/my-laioutr-app.svg?style=flat&colorA=020420&colorB=00DC82
-[license-href]: https://npmjs.com/package/my-laioutr-app
+[npm-version-src]: https://img.shields.io/npm/v/@laioutr-org/my-org__my-app/latest.svg?style=flat&colorA=020420&colorB=00DC82
+[npm-version-href]: https://npmjs.com/package/@laioutr-org/my-org__my-app
+[npm-downloads-src]: https://img.shields.io/npm/dm/@laioutr-org/my-org__my-app.svg?style=flat&colorA=020420&colorB=00DC82
+[npm-downloads-href]: https://npm.chart.dev/@laioutr-org/my-org__my-app
+[license-src]: https://img.shields.io/npm/l/@laioutr-org/my-org__my-app.svg?style=flat&colorA=020420&colorB=00DC82
+[license-href]: https://npmjs.com/package/@laioutr-org/my-org__my-app
 [nuxt-src]: https://img.shields.io/badge/Nuxt-020420?logo=nuxt.js
 [nuxt-href]: https://nuxt.com
 [laioutr-src]: https://img.shields.io/badge/%F0%9F%A6%99_Laioutr_App-702DCE

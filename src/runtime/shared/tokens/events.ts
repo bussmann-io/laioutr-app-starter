@@ -13,21 +13,21 @@ export const EventBase = defineEntityComponentToken('base', {
   }),
 });
 
-export const EventListQuery = defineQueryToken('my-laioutr-app/events/list', {
+export const EventListQuery = defineQueryToken('my-app/events/list', {
   entity: 'Event',
   type: 'multi',
   label: 'All events',
   input: z.object({}),
 });
 
-export const EventBySlugQuery = defineQueryToken('my-laioutr-app/events/by-slug', {
+export const EventBySlugQuery = defineQueryToken('my-app/events/by-slug', {
   entity: 'Event',
   type: 'single',
   label: 'Event by slug',
   input: z.object({ slug: z.string() }),
 });
 
-export const EventRegisterAction = defineActionToken('my-laioutr-app/events/register', {
+export const EventRegisterAction = defineActionToken('my-app/events/register', {
   input: z.object({ eventId: z.string(), email: z.email() }),
   output: z.object({ status: z.enum(['registered', 'full']) }),
 });

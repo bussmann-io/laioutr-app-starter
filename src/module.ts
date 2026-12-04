@@ -12,12 +12,12 @@ import { name, version } from '../package.json';
 export interface ModuleOptions {}
 
 /**
- * The config the module adds to nuxt.runtimeConfig.public['my-laioutr-app']
+ * The config the module adds to nuxt.runtimeConfig.public['@laioutr-org/my-org__my-app']
  */
 export interface RuntimeConfigModulePublic {}
 
 /**
- * The config the module adds to nuxt.runtimeConfig['my-laioutr-app']
+ * The config the module adds to nuxt.runtimeConfig['@laioutr-org/my-org__my-app']
  */
 export interface RuntimeConfigModulePrivate extends ModuleOptions {}
 

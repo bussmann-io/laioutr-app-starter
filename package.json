@@ -1,8 +1,8 @@
 {
-  "name": "my-laioutr-app",
+  "name": "@laioutr-org/my-org__my-app",
   "version": "1.0.0",
   "description": "My new Laioutr App",
-  "repository": "your-org/my-laioutr-app",
+  "repository": "my-org/my-app",
   "license": "MIT",
   "type": "module",
   "exports": {

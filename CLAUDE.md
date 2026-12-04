@@ -62,10 +62,14 @@ src/
 - `<domain>` is a topic such as `events`, spelled the same in every folder. Code that belongs to no
   topic goes to the domain `common`.
 - `<service>` is the external system a client talks to, such as `shopware`.
-- `<name>` is the app segment of the package name.
+- `<name>` is the app segment of the package name: `checkout` for `@laioutr-org/acme__checkout`.
 
 Folders are named in kebab-case, TypeScript files in camelCase and components in PascalCase. ESLint
 checks this.
+
+**Names of queries, links, actions and page types start with `<name>/`**, such as `my-app/events/list`. The
+full package name does not work there, because Laioutr rejects an action name with `@`. It belongs in
+`.meta({ app })` and in passthrough tokens.
 
 **Imports between these folders:**
 
@@ -78,6 +82,9 @@ checks this.
 A function without state goes to `shared/utils/`, so there is no `app/utils/`. Files in `app/plugins/`
 and `server/nitro/` load on their own, without an entry in `module.ts`:
 `nitro/api/app-<name>/cart.get.ts` answers `GET /api/app-<name>/cart`.
+
+**Every page type belongs in the list in `app/plugins/pageTypes.ts`.** Without it, links to its pages are
+empty and an unknown address answers 200 instead of 404.
 
 **The `events` domain is the example to copy.** It has the files a domain usually needs, backed by
 `demo`, a made-up API with fixed data. When you add a domain, follow its path through the layers:
@@ -102,8 +109,9 @@ and narrowing casts in `src/runtime/`.
 - `*.page-index.ts` — enumerate a page type's entities and resolve a URL back to one
 - `*.template.ts` — preset, labelled query inputs an editor picks from in Studio
 
-Canonical entity types come from `@laioutr-core/canonical-types`. Apps consume them and do not define
-them — a shape that feels wrong belongs upstream, not patched locally.
+Use the entities, queries and actions from `@laioutr-core/canonical-types` wherever one fits, such as
+`Product` or `Location`. A shape there that feels wrong belongs upstream, not patched locally. Define your
+own in `shared/tokens/` only for what Laioutr lacks, such as an `Event`.
 
 ## Rules
 
