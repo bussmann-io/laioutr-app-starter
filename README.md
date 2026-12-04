@@ -78,11 +78,11 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for file names, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no silent `catch` on the server, logging through evlog, short comments and awaited promises.
+- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments and awaited promises.
 - `pnpm lint:format` — Prettier.
 - `pnpm lint:css` — Stylelint.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
-- `pnpm lint:deps` — unused code (knip), import cycles and imports from other domains (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
+- `pnpm lint:deps` — unused code (knip), import cycles, imports from other domains and unlisted page types (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
 - `pnpm test:types` — vue-tsc.
 - `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`. The `nuxt` group also fails when a name is gone that Studio may have stored, such as a section or a schema field.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.

@@ -2,8 +2,11 @@ import eslintComments from '@eslint-community/eslint-plugin-eslint-comments';
 import jsdocPlugin from 'eslint-plugin-jsdoc';
 import larrylint from 'larrylint';
 import comments from './dev-ops/eslint/comments.mjs';
+import pkg from './package.json' with { type: 'json' };
 import config from '@laioutr/eslint-config/nuxt-module';
 import cssLayers from '@laioutr/eslint-config/vue-css-layers';
+
+const appName = pkg.name.split('/').at(-1).split('__').at(-1);
 
 const logWith = 'Log with useLogger(event) from evlog/nitro on the server, or log on the client.';
 
@@ -58,6 +61,7 @@ export default [
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname, extraFileExtensions: ['.vue'] },
     },
     rules: {
+      '@typescript-eslint/no-deprecated': 'error',
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-misused-promises': 'error',
     },
@@ -114,6 +118,19 @@ export default [
           selector:
             "Property[key.name='name'] > Literal[value=/^(sectionBackground|backgroundColor|blockMargin|blockPadding|innerBlockPadding)$/]",
           message: 'Laioutr calls these fields background, margin and padding. Import them from shared-fields/.',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/runtime/shared/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        consolaImport,
+        {
+          selector: `CallExpression[callee.name=/^define(Query|Link|Action|PageType)Token$/] > Literal:first-child:not([value=/^${appName}\\x2F/])`,
+          message: `Start this name with ${appName}/. Studio stores it, and another app may use the same name.`,
         },
       ],
     },

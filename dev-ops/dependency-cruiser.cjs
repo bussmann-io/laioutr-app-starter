@@ -11,6 +11,13 @@ module.exports = {
       to: { path: domainPrivate, pathNot: `${domainPrivate}(?:$1|common)/` },
     },
     {
+      name: 'page-type-not-listed',
+      comment: 'Add this page type to the list in app/plugins/pageTypes.ts. Without it, links to its pages are empty.',
+      severity: 'error',
+      from: { path: '^src/runtime/app/plugins/' },
+      module: { path: '^src/runtime/shared/page-types/', numberOfDependentsLessThan: 1 },
+    },
+    {
       name: 'no-circular',
       severity: 'error',
       from: {},

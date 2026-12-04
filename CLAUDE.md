@@ -67,9 +67,9 @@ src/
 Folders are named in kebab-case, TypeScript files in camelCase and components in PascalCase. ESLint
 checks this.
 
-**Names of queries, links, actions and page types start with `<name>/`**, such as `my-app/events/list`. The
-full package name does not work there, because Laioutr rejects an action name with `@`. It belongs in
-`.meta({ app })` and in passthrough tokens.
+**Names of queries, links, actions and page types start with `<name>/`**, such as `my-app/events/list`.
+ESLint checks this. The full package name does not work there, because Laioutr rejects an action name
+with `@`. It belongs in `.meta({ app })` and in passthrough tokens.
 
 **Imports between these folders:**
 
@@ -84,7 +84,7 @@ and `server/nitro/` load on their own, without an entry in `module.ts`:
 `nitro/api/app-<name>/cart.get.ts` answers `GET /api/app-<name>/cart`.
 
 **Every page type belongs in the list in `app/plugins/pageTypes.ts`.** Without it, links to its pages are
-empty and an unknown address answers 200 instead of 404.
+empty and an unknown address answers 200 instead of 404. `pnpm lint:deps` checks this.
 
 **The `events` domain is the example to copy.** It has the files a domain usually needs, backed by
 `demo`, a made-up API with fixed data. When you add a domain, follow its path through the layers:
@@ -128,7 +128,8 @@ app, so any other path can collide.
   on a password-protected host, so verify the signature over the raw body before parsing it.
 
 The platform sets no cache header on any of them. A redirect endpoint or a per-visitor `GET` must
-never reach a shared cache.
+never reach a shared cache, so it starts with `markVisitorResponse(event)` from `#imports`. That sends
+`Cache-Control: private, no-store`.
 
 Two hard don'ts:
 
