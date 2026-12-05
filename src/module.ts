@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type -- the option and runtime config interfaces start empty for the app to fill */
-import { addPlugin, addServerScanDir, createResolver, defineNuxtModule, installModule, resolveFiles } from '@nuxt/kit';
-import { defu } from 'defu';
-import { applyRuntimeConfigTypes, applyTypeScriptConfig } from './setup/config';
-import { setupEvlog } from './setup/evlog';
-import { addPublicAssets } from './setup/publicAssets';
-import { registerLaioutrApp } from '@laioutr-core/kit';
-import { name, version } from '../package.json';
+import { addPlugin, addServerScanDir, createResolver, defineNuxtModule, installModule, resolveFiles } from '@nuxt/kit'
+import { defu } from 'defu'
+import { applyRuntimeConfigTypes, applyTypeScriptConfig } from './setup/config'
+import { setupEvlog } from './setup/evlog'
+import { addPublicAssets } from './setup/publicAssets'
+import { registerLaioutrApp } from '@laioutr-core/kit'
+import { name, version } from '../package.json'
 
 /**
  * The options the module adds to the nuxt.config.ts.
@@ -31,22 +31,22 @@ export default defineNuxtModule<ModuleOptions>({
   // Default configuration options of the Nuxt module
   defaults: {},
   async setup(_options, nuxt) {
-    const { resolve } = createResolver(import.meta.url);
-    const resolveRuntimeModule = (path: string) => resolve('./runtime', path);
+    const { resolve } = createResolver(import.meta.url)
+    const resolveRuntimeModule = (path: string) => resolve('./runtime', path)
 
-    nuxt.options.build.transpile.push(resolve('./runtime'));
+    nuxt.options.build.transpile.push(resolve('./runtime'))
 
     // Runtime configuration for this module
     // These two statements can be removed if you don't provide a runtime config
-    nuxt.options.runtimeConfig[name] = defu(nuxt.options.runtimeConfig[name] as Parameters<typeof defu>[0], _options);
-    nuxt.options.runtimeConfig.public[name] = defu(nuxt.options.runtimeConfig.public[name] as Parameters<typeof defu>[0], {});
+    nuxt.options.runtimeConfig[name] = defu(nuxt.options.runtimeConfig[name] as Parameters<typeof defu>[0], _options)
+    nuxt.options.runtimeConfig.public[name] = defu(nuxt.options.runtimeConfig.public[name] as Parameters<typeof defu>[0], {})
 
     // Apply runtime config types for this module
-    applyRuntimeConfigTypes(nuxt, resolve);
+    applyRuntimeConfigTypes(nuxt, resolve)
 
     // Setup TypeScript configuration for the module during development.
     // This makes type checking respect server and client separation within the module.
-    applyTypeScriptConfig(nuxt, resolve);
+    applyTypeScriptConfig(nuxt, resolve)
 
     await registerLaioutrApp({
       name,
@@ -54,24 +54,24 @@ export default defineNuxtModule<ModuleOptions>({
       orchestrDirs: [resolveRuntimeModule('server/orchestr')],
       sections: [resolveRuntimeModule('app/sections')],
       blocks: [resolveRuntimeModule('app/blocks')],
-    });
+    })
 
-    addServerScanDir(resolveRuntimeModule('server/nitro'));
-    addPublicAssets(nuxt, resolve);
+    addServerScanDir(resolveRuntimeModule('server/nitro'))
+    addPublicAssets(nuxt, resolve)
 
     for (const plugin of await resolveFiles(resolveRuntimeModule('app/plugins'), ['*.{ts,js}', '!*.{d,test}.ts'])) {
-      addPlugin(plugin, { append: true });
+      addPlugin(plugin, { append: true })
     }
 
-    await setupEvlog();
+    await setupEvlog()
 
     // Install peer-dependency modules only on prepare-step.
     // This makes auto-imports and import-aliases work. Remove any modules you might not need.
     if (nuxt.options._prepare) {
-      await installModule('@nuxt/image');
-      await installModule('@laioutr-core/frontend-core');
-      await installModule('@laioutr-core/orchestr');
-      await installModule('@laioutr-app/ui');
+      await installModule('@nuxt/image')
+      await installModule('@laioutr-core/frontend-core')
+      await installModule('@laioutr-core/orchestr')
+      await installModule('@laioutr-app/ui')
     }
 
     // Shared
@@ -83,4 +83,4 @@ export default defineNuxtModule<ModuleOptions>({
     // Server
     // Add server-only imports, etc.
   },
-});
+})

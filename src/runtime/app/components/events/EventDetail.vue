@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import TextGroup from '#ui-kit/components/TextGroup/TextGroup.vue';
-import { $timespan } from '#imports';
-import type { EventBase } from '../../../shared/tokens/events';
-import type { EntityComponentType } from '@laioutr-core/core-types/orchestr';
+import TextGroup from '#ui-kit/components/TextGroup/TextGroup.vue'
+import { $timespan } from '#imports'
+import type { EventBase } from '../../../shared/tokens/events'
+import type { EntityComponentType } from '@laioutr-core/core-types/orchestr'
 
-defineProps<{ event: EntityComponentType<typeof EventBase> }>();
+const props = defineProps<{
+  event: EntityComponentType<typeof EventBase>
+}>()
 </script>
 
 <template>
@@ -12,10 +14,19 @@ defineProps<{ event: EntityComponentType<typeof EventBase> }>();
     <TextGroup
       heading-as="h1"
       size="l"
-      :caption="$timespan({ min: event.startsAt, max: event.endsAt }, { timeZone: event.timeZone })"
-      :heading="event.name"
-      :subline="event.venue"
+      :caption="
+        $timespan(
+          {
+            min: props.event.startsAt,
+            max: props.event.endsAt,
+          },
+          { timeZone: props.event.timeZone }
+        )
+      "
+      :heading="props.event.name"
+      :subline="props.event.venue"
     />
+
     <slot />
   </div>
 </template>

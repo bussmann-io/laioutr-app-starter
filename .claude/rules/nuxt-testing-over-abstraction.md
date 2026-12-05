@@ -36,10 +36,10 @@ export const createVisitorTokenManager = (cookieOptions: ResolvedCookieOptions) 
 
 ```ts
 // ✘ curried: the call site becomes a factory feeding a factory
-createEntityProjector(nuxt, createEntityAddress({ resolveOrThrow, canResolve }));
+createEntityProjector(nuxt, createEntityAddress({ resolveOrThrow, canResolve }))
 
 // ✅ one function, named for what it returns
-createEntityProjector(nuxt, entityAddressOf);
+createEntityProjector(nuxt, entityAddressOf)
 ```
 
 The test for a value the caller owns passes that value. The test for a collaborator module uses
@@ -59,11 +59,11 @@ survives deleting every injected accessor.
 // ✘ a fake that reimplements the mechanism under test
 const fakeNuxt = (handlers) => ({
   hooks: { callHookWith: (caller, _hook, payload) => caller(handlers, [payload]) },
-});
+})
 
 // ✅ the real app, the real hook, the real calling convention
-const nuxt = useNuxtApp();
-const unhook = nuxt.hook('frontend-core:analytics:project', handler);
+const nuxt = useNuxtApp()
+const unhook = nuxt.hook('frontend-core:analytics:project', handler)
 ```
 
 The fake above ignored the hook _name_, so renaming the hook in production left it green. Any fake
@@ -97,7 +97,7 @@ export default defineVitestConfig({
     include: ['src/runtime/app/**/*.test.ts'],
     environmentOptions: { nuxt: { rootDir: './playground' } },
   },
-});
+})
 ```
 
 Without `rootDir`, importing a frontend-core composable fails to collect with
@@ -155,7 +155,7 @@ regression now can't.
 
 ```ts
 // ✘ under the `nuxt` environment: the real useRuntimeConfig runs
-vi.mock('#imports', () => ({ useRuntimeConfig: () => ({ public: { flag: true } }) }));
+vi.mock('#imports', () => ({ useRuntimeConfig: () => ({ public: { flag: true } }) }))
 ```
 
 Two things that do work, and are easy to confuse with it:

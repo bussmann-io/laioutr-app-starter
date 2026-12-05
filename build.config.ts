@@ -1,4 +1,4 @@
-import { defineBuildConfig } from 'unbuild';
+import { defineBuildConfig } from 'unbuild'
 
 export default defineBuildConfig({
   // Other unbuild configuration...
@@ -11,7 +11,7 @@ export default defineBuildConfig({
   ],
   hooks: {
     'mkdist:entry:options'(_ctx, _entry, options) {
-      options.pattern = ['**', '!**/*.test.ts'];
+      options.pattern = ['**', '!**/*.test.ts']
     },
   },
-});
+})

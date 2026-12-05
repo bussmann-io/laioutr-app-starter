@@ -6,5 +6,9 @@ export default {
   allowEmpty: true,
   incremental: true,
   reporters: ['clear-text', 'progress', 'html'],
-  thresholds: { high: 80, low: 60, break: null },
-};
+  thresholds: {
+    high: 80,
+    low: 60,
+    break: null,
+  },
+}

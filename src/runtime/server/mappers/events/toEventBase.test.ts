@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest';
-import { toEventBase } from './toEventBase';
+import { expect, it } from 'vitest'
+import { toEventBase } from './toEventBase'
 
 it('turns a demo API record into the event that sections get', () => {
   const record = {
@@ -8,9 +8,12 @@ it('turns a demo API record into the event that sections get', () => {
     title: 'Summer opening',
     starts_at: '2027-05-01T17:30:00Z',
     ends_at: '2027-05-01T21:00:00Z',
-    location: { name: 'Berlin', time_zone: 'Europe/Berlin' },
+    location: {
+      name: 'Berlin',
+      time_zone: 'Europe/Berlin',
+    },
     seats_left: 12,
-  };
+  }
 
   expect(toEventBase(record)).toEqual({
     name: 'Summer opening',
@@ -19,5 +22,5 @@ it('turns a demo API record into the event that sections get', () => {
     startsAt: new Date('2027-05-01T17:30:00Z'),
     endsAt: new Date('2027-05-01T21:00:00Z'),
     timeZone: 'Europe/Berlin',
-  });
-});
+  })
+})

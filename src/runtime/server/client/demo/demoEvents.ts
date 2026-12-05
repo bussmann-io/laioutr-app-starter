@@ -1,4 +1,7 @@
-const location = { name: 'Berlin', time_zone: 'Europe/Berlin' };
+const location = {
+  name: 'Berlin',
+  time_zone: 'Europe/Berlin',
+}
 
 export const demoEvents: unknown[] = [
   {
@@ -19,4 +22,4 @@ export const demoEvents: unknown[] = [
     location,
     seats_left: 0,
   },
-];
+]

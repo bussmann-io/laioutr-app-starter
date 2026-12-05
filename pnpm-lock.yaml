@@ -84,6 +84,9 @@ importers:
       '@stryker-mutator/vitest-runner':
         specifier: ^10.1.1
         version: 10.1.1(@stryker-mutator/core@10.1.1(@types/node@24.19.4))(vitest@3.2.7(@types/node@24.19.4)(happy-dom@21.0.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))
+      '@stylistic/eslint-plugin':
+        specifier: ^6.0.1
+        version: 6.0.1(eslint@9.39.5(jiti@2.6.1))
       '@types/node':
         specifier: ^24
         version: 24.19.4
@@ -3565,6 +3568,18 @@ packages:
     peerDependencies:
       '@stryker-mutator/core': 10.1.1
       vitest: '>=2.0.0'
+
+  '@stylistic/eslint-plugin@6.0.1':
+    resolution: {integrity: sha512-7nyi2RmGIuzBYGq5C8cFaoQsh+COfo6oHMWCygzg2iaqJJ4RDThaKCMYRkkOUAQWv80R7sbBbpuKZfulH7bFcw==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+    peerDependencies:
+      eslint: ^9.0.0 || ^10.0.0
+      oxlint: ^1.55.0
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+      oxlint:
+        optional: true
 
   '@swc/helpers@0.5.17':
     resolution: {integrity: sha512-5IKx/Y13RsYd+sauPb2x+U/xZikHjolzfuDgTAl/Tdf3Q8rslRvC19NKDLgAJQ6wsqADk10ntlv08nPFw/gO/A==}
@@ -14163,6 +14178,16 @@ snapshots:
       semver: 7.8.5
       tslib: 2.8.1
       vitest: 3.2.7(@types/node@24.19.4)(happy-dom@21.0.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1)
+
+  '@stylistic/eslint-plugin@6.0.1(eslint@9.39.5(jiti@2.6.1))':
+    dependencies:
+      '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(jiti@2.6.1))
+      '@typescript-eslint/types': 8.74.0
+      '@typescript-eslint/visitor-keys': 8.74.0
+      espree: 11.2.0
+      picomatch: 4.0.7
+    optionalDependencies:
+      eslint: 9.39.5(jiti@2.6.1)
 
   '@swc/helpers@0.5.17':
     dependencies:

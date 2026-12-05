@@ -39,7 +39,7 @@ See [laioutr.com](https://laioutr.com) for more information about Laioutr.
 
 ## Quick Setup
 
-Requires Node.js 22.12 or newer and pnpm 10 or newer. The committed `.npmrc` maps the Laioutr scopes to [npm.laioutr.cloud](https://npm.laioutr.cloud).
+Requires Node.js 22.13 or newer and pnpm 10 or newer. The committed `.npmrc` maps the Laioutr scopes to [npm.laioutr.cloud](https://npm.laioutr.cloud).
 
 1. `npm login --registry https://npm.laioutr.cloud` — once per machine; the token goes to your user `~/.npmrc`. See the [Laioutr NPM Guide](https://docs.laioutr.com/cockpit/project-settings/npm).
 2. `pnpm install`
@@ -82,8 +82,8 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments and awaited promises.
-- `pnpm lint:format` — Prettier.
+- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises and objects with two or more properties split over several lines.
+- `pnpm lint:format` — Prettier with Laioutr's config, without semicolons.
 - `pnpm lint:css` — Stylelint.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
 - `pnpm lint:deps` — unused code (knip), import cycles, imports from other domains and unlisted page types (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
@@ -95,6 +95,8 @@ Every check runs in CI:
 
 CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.
 
+CI also fails when the build writes an empty type file. The build only prints the TypeScript error and still succeeds.
+
 Git hooks run the fast checks. Before a commit, `pnpm lint:structure` runs, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` and the `unit` and `nuxt` test groups run. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
 
 The configs of tools that only run from scripts live in `dev-ops/`. The scripts pass their paths, so run those tools through `pnpm run`.
@@ -104,18 +106,18 @@ The configs of tools that only run from scripts live in `dev-ops/`. The scripts 
 The module installs [evlog](https://www.evlog.dev), so every request emits one structured wide event. Server code adds to it and throws errors that say why and how to fix:
 
 ```ts
-import { createError } from 'evlog';
-import { useLogger } from 'evlog/nitro';
+import { createError } from 'evlog'
+import { useLogger } from 'evlog/nitro'
 
 export default defineOrchestr.queryHandler(ProductQuery, async ({ input, event }) => {
-  useLogger(event).set({ product: { id: input.id } });
+  useLogger(event).set({ product: { id: input.id } })
   throw createError({
     message: 'The shop did not answer',
     status: 502,
     why: 'The product API took longer than 10 seconds',
     fix: 'Check the status page of the shop',
-  });
-});
+  })
+})
 ```
 
 A query that finds nothing is not an error, so it returns `notFound()`. On a detail page the visitor then gets a 404. A thrown error gives them an empty page with status 200.

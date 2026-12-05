@@ -1,9 +1,13 @@
-import { definePageTypeToken } from '@laioutr-core/core-types/frontend';
-import { EventBySlugQuery } from '../tokens/events';
+import { definePageTypeToken } from '@laioutr-core/core-types/frontend'
+import { EventBySlugQuery } from '../tokens/events'
 
 export const EventDetailPage = definePageTypeToken('my-app/event-detail', {
   kind: 'dynamic',
-  studio: { label: 'Event detail page', group: 'Events', icon: 'calendar' },
+  studio: {
+    label: 'Event detail page',
+    group: 'Events',
+    icon: 'calendar',
+  },
   requiredQueries: [
     {
       alias: 'event',
@@ -17,6 +21,9 @@ export const EventDetailPage = definePageTypeToken('my-app/event-detail', {
       },
     },
   ],
-  pathConstraints: { requiredParams: ['slug'], default: '/events/:slug' },
+  pathConstraints: {
+    requiredParams: ['slug'],
+    default: '/events/:slug',
+  },
   resolveFor: [{ referenceType: 'Event' }],
-});
+})

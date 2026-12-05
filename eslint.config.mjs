@@ -1,21 +1,25 @@
-import eslintComments from '@eslint-community/eslint-plugin-eslint-comments';
-import jsdocPlugin from 'eslint-plugin-jsdoc';
-import larrylint from 'larrylint';
-import comments from './dev-ops/eslint/comments.mjs';
-import pkg from './package.json' with { type: 'json' };
-import config from '@laioutr/eslint-config/nuxt-module';
-import cssLayers from '@laioutr/eslint-config/vue-css-layers';
+import eslintComments from '@eslint-community/eslint-plugin-eslint-comments'
+import stylistic from '@stylistic/eslint-plugin'
+import jsdocPlugin from 'eslint-plugin-jsdoc'
+import larrylint from 'larrylint'
+import comments from './dev-ops/eslint/comments.mjs'
+import pkg from './package.json' with { type: 'json' }
+import config from '@laioutr/eslint-config/nuxt-module'
+import cssLayers from '@laioutr/eslint-config/vue-css-layers'
 
-const appName = pkg.name.split('/').at(-1).split('__').at(-1);
+const appName = pkg.name.split('/').at(-1).split('__').at(-1)
 
-const logWith = 'Log with useLogger(event) from evlog/nitro on the server, or log on the client.';
+const logWith = 'Log with useLogger(event) from evlog/nitro on the server, or log on the client.'
 
-const consoleGlobal = { name: 'console', message: `console skips evlog's wide events. ${logWith}` };
+const consoleGlobal = {
+  name: 'console',
+  message: `console skips evlog's wide events. ${logWith}`,
+}
 
 const consolaImport = {
   selector: "ImportDeclaration[source.value='consola']",
   message: `consola skips evlog's wide events. ${logWith}`,
-};
+}
 
 const dataFunctions = [
   'fetchAction',
@@ -32,33 +36,81 @@ const dataFunctions = [
   'useQuery',
   'useQueryAction',
   'useQueryCache',
-];
+]
 
-const inComposable = 'Load and change data in a composable under composables/<domain>/. The component only shows it.';
+const inComposable = 'Load and change data in a composable under composables/<domain>/. The component only shows it.'
 
-const silentCatch = ':not(:has(ThrowStatement)):not(:has(CallExpression[callee.property.name=/^(warn|error)$/]))';
+const silentCatch = ':not(:has(ThrowStatement)):not(:has(CallExpression[callee.property.name=/^(warn|error)$/]))'
 
-const named = (files, message) => ({ files, rules: { 'no-restricted-syntax': ['error', { selector: 'Program', message }] } });
+const named = (files, message) => ({
+  files,
+  rules: {
+    'no-restricted-syntax': [
+      'error',
+      {
+        selector: 'Program',
+        message,
+      },
+    ],
+  },
+})
 
 export default [
   ...config,
   ...(await larrylint()),
   ...cssLayers,
   {
-    plugins: { comments, jsdoc: jsdocPlugin, '@eslint-community/eslint-comments': eslintComments },
+    plugins: {
+      comments,
+      jsdoc: jsdocPlugin,
+      '@eslint-community/eslint-comments': eslintComments,
+    },
     linterOptions: { reportUnusedDisableDirectives: 'error' },
     rules: {
       'comments/max-lines': 'error',
       'comments/no-banners': 'error',
       'jsdoc/informative-docs': 'error',
       '@eslint-community/eslint-comments/require-description': 'error',
-      'no-warning-comments': ['error', { terms: ['fallow-ignore'], location: 'anywhere' }],
+      'no-warning-comments': [
+        'error',
+        {
+          terms: ['fallow-ignore'],
+          location: 'anywhere',
+        },
+      ],
+    },
+  },
+  {
+    plugins: { '@stylistic': stylistic },
+    rules: {
+      '@stylistic/list-style': [
+        'error',
+        {
+          overrides: {
+            '()': 'off',
+            '[]': 'off',
+            '{}': 'off',
+            '<>': 'off',
+            ObjectExpression: {
+              singleLine: {
+                spacing: 'always',
+                maxItems: 1,
+              },
+            },
+          },
+        },
+      ],
+      'vue/object-curly-newline': ['error', { ObjectExpression: { minProperties: 2 } }],
     },
   },
   {
     files: ['src/**/*.{ts,vue}'],
     languageOptions: {
-      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname, extraFileExtensions: ['.vue'] },
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+        extraFileExtensions: ['.vue'],
+      },
     },
     rules: {
       '@typescript-eslint/no-deprecated': 'error',
@@ -82,12 +134,22 @@ export default [
       'no-restricted-globals': [
         'error',
         consoleGlobal,
-        ...['fetch', '$fetch', ...dataFunctions].map((name) => ({ name, message: inComposable })),
+        ...['fetch', '$fetch', ...dataFunctions].map((name) => ({
+          name,
+          message: inComposable,
+        })),
       ],
       '@typescript-eslint/no-restricted-imports': [
         'error',
         {
-          paths: [{ name: '#imports', importNames: dataFunctions, allowTypeImports: true, message: inComposable }],
+          paths: [
+            {
+              name: '#imports',
+              importNames: dataFunctions,
+              allowTypeImports: true,
+              message: inComposable,
+            },
+          ],
           patterns: [
             {
               allowTypeImports: true,
@@ -102,10 +164,19 @@ export default [
   {
     files: ['src/runtime/app/{sections,blocks}/**/*.vue'],
     rules: {
-      'vue/max-lines-per-block': ['error', { template: 60, skipBlankLines: true }],
+      'vue/max-lines-per-block': [
+        'error',
+        {
+          template: 60,
+          skipBlankLines: true,
+        },
+      ],
       'vue/no-restricted-block': [
         'error',
-        { element: 'style', message: 'Sections and blocks have no styles of their own. Move the markup and its styles to a component.' },
+        {
+          element: 'style',
+          message: 'Sections and blocks have no styles of their own. Move the markup and its styles to a component.',
+        },
       ],
       'no-restricted-syntax': [
         'error',
@@ -171,4 +242,4 @@ export default [
   named(['src/**/+([!.])-*.ts', 'src/**/[A-Z]*.ts'], 'TypeScript files are named in camelCase, such as bySlug.query.ts. Rename this file.'),
   named(['src/**/*-*.vue', 'src/**/[a-z]*.vue'], 'Components are named in PascalCase, such as EventCard.vue. Rename this file.'),
   named(['src/**/*[A-Z]*/**/*.{ts,vue}'], 'Folders are named in kebab-case, such as page-types. Rename the folder of this file.'),
-];
+]
