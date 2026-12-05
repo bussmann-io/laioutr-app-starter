@@ -91,6 +91,15 @@ and `server/nitro/` load on their own, without an entry in `module.ts`:
 **Every page type belongs in the list in `app/plugins/pageTypes.ts`.** Without it, links to its pages are
 empty and an unknown address answers 200 instead of 404. `pnpm lint:deps` checks this.
 
+**A test sits next to the file it tests and has its name**, such as `toEventBase.test.ts` next to
+`toEventBase.ts`. Tests of the whole app sit in `src/runtime/app/` and run in the playground's Nuxt app.
+Tests against the built server sit in `test/`. `pnpm lint:structure` rejects a test next to a component or
+a handler; a handler's logic belongs in a mapper. ESLint rejects test files that Vitest would skip, such
+as `*.spec.ts`.
+
+**Every line and branch in `server/mappers/` and `shared/utils/` runs in a test.** `pnpm test` fails
+otherwise and names the file.
+
 **The `events` domain is the example to copy.** It has the files a domain usually needs, backed by
 `demo`, a made-up API with fixed data. When you add a domain, follow its path through the layers:
 

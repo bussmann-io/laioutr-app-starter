@@ -82,13 +82,13 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises and objects with two or more properties split over several lines.
+- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises, objects with two or more properties split over several lines and no test files that Vitest would skip.
 - `pnpm lint:format` — Prettier with Laioutr's config, without semicolons.
 - `pnpm lint:css` — Stylelint.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
 - `pnpm lint:deps` — unused code (knip), import cycles, imports from other domains and unlisted page types (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
 - `pnpm test:types` — vue-tsc.
-- `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`. The `nuxt` group also fails when a name is gone that Studio may have stored, such as a section or a schema field.
+- `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`. The `nuxt` group also fails when a name is gone that Studio may have stored, such as a section or a schema field. The run fails when a line or branch in `server/mappers/` or `shared/utils/` runs in no test.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
 - `pnpm test:package` — the `e2e` group with the built module instead of the source. Run `pnpm prepack` first.
 - `pnpm test:mutation` — Stryker on `src/runtime`. CI runs it on every PR and push to `main`, and reuses earlier results for unchanged code.

@@ -9,7 +9,7 @@
         "{dev-ops,playground,test}/**",
         "src/*.ts",
         "src/setup/*.ts",
-        "src/**/*.test.ts",
+        "src/runtime/app/*.test.ts",
         "src/runtime/app/assets/*.css",
         "src/runtime/app/public/**"
       ]

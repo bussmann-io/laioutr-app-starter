@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type -- the option and runtime config interfaces start empty for the app to fill */
 import { addPlugin, addServerScanDir, createResolver, defineNuxtModule, installModule, resolveFiles } from '@nuxt/kit'
 import { defu } from 'defu'
+import { addPublicAssets } from './setup/assets'
 import { applyRuntimeConfigTypes, applyTypeScriptConfig } from './setup/config'
 import { setupEvlog } from './setup/evlog'
-import { addPublicAssets } from './setup/publicAssets'
 import { registerLaioutrApp } from '@laioutr-core/kit'
 import { name, version } from '../package.json'
 

@@ -3,6 +3,14 @@ import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
+    coverage: {
+      include: ['src/runtime/server/mappers/**', 'src/runtime/shared/utils/**'],
+      reporter: ['text'],
+      thresholds: {
+        100: true,
+        perFile: true,
+      },
+    },
     projects: [
       {
         test: {

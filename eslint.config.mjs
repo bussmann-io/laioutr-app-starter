@@ -242,4 +242,11 @@ export default [
   named(['src/**/+([!.])-*.ts', 'src/**/[A-Z]*.ts'], 'TypeScript files are named in camelCase, such as bySlug.query.ts. Rename this file.'),
   named(['src/**/*-*.vue', 'src/**/[a-z]*.vue'], 'Components are named in PascalCase, such as EventCard.vue. Rename this file.'),
   named(['src/**/*[A-Z]*/**/*.{ts,vue}'], 'Folders are named in kebab-case, such as page-types. Rename the folder of this file.'),
+  {
+    ...named(
+      ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts}'],
+      'Vitest never runs this file. Name it like the file it tests, such as toEventBase.test.ts, and put it next to that file.'
+    ),
+    ignores: ['src/**/*.test.ts', 'test/**/*.test.ts', 'dev-ops/**/*.test.mjs'],
+  },
 ]
