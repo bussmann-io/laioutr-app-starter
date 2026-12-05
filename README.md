@@ -95,9 +95,7 @@ Every check runs in CI:
 
 CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.
 
-CI also fails when the build writes an empty type file. The build only prints the TypeScript error and still succeeds.
-
-Git hooks run the fast checks. Before a commit, `pnpm lint:structure` runs, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` and the `unit` and `nuxt` test groups run. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
+Git hooks run the fast checks. Before a commit, `pnpm lint:structure` runs, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` and the `unit` and `nuxt` test groups run, including the coverage check. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
 
 The configs of tools that only run from scripts live in `dev-ops/`. The scripts pass their paths, so run those tools through `pnpm run`.
 

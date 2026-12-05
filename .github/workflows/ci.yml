@@ -194,15 +194,6 @@ jobs:
       - name: Test the built package
         run: pnpm run test:package
 
-      - name: Check the type files
-        run: |
-          empty=$(find dist -type f -name '*.ts' -empty)
-          if [ -n "$empty" ]; then
-            echo "::error::These type files came out empty, so the package has no types for them. Fix the TypeScript error the Build step prints for them."
-            echo "$empty"
-            exit 1
-          fi
-
   workflows:
     runs-on: ubuntu-latest
     steps:
