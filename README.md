@@ -9,6 +9,8 @@ Find and replace all on all files (CMD+SHIFT+F):
 
 The package is then called `@laioutr-org/<organization>__<app>`. Names of queries, actions and page types
 start with the short name. Every page in Studio stores it, so do not change it later.
+
+`LICENSE.md` and `license` in `package.json` say MIT, copyright Laioutr GmbH. Replace both with your own license.
 -->
 
 # My Laioutr App
@@ -66,7 +68,9 @@ Then remove what still names it:
 - `EventDetailPage` in `src/runtime/app/plugins/pageTypes.ts`. Delete the file only if its list is empty then.
 - the events block in `test/basic.test.ts`
 - `page_event`, `section_events` and `query_events` in `playground/fixtures/laioutrrc.json`
-- this section, and the one about `events` in [CLAUDE.md](CLAUDE.md#architecture)
+- this section
+
+Rewrite the paragraph about `events` in [CLAUDE.md](CLAUDE.md#architecture) for your first domain instead of deleting it, because agents follow its path through the layers.
 
 Finish with `pnpm vitest run -u src/runtime/app/studioNames.test.ts`.
 
@@ -91,7 +95,7 @@ Every check runs in CI:
 
 CI also checks the workflows with actionlint and zizmor. `nix-shell` provides both, along with Node and pnpm.
 
-Git hooks run the fast checks. Before a commit, `pnpm lint:structure` runs, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` runs. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
+Git hooks run the fast checks. Before a commit, `pnpm lint:structure` runs, lint-staged checks the staged files and the typecheck runs. commitlint checks the commit message. Before a push, `pnpm lint:deps` and the `unit` and `nuxt` test groups run. Run `pnpm dev:prepare` once first, because lint and typecheck need `.nuxt`.
 
 The configs of tools that only run from scripts live in `dev-ops/`. The scripts pass their paths, so run those tools through `pnpm run`.
 
@@ -151,8 +155,11 @@ the registry step instead of `NPM_LAIOUTR_TOKEN`, and publish with pnpm:
 
 ```yaml
 - name: Publish
-  run: pnpm publish --no-git-checks
+  run: pnpm publish --no-git-checks # zizmor: ignore[use-trusted-publishing]
 ```
+
+The comment at the end tells zizmor to skip its trusted publishing check, because npm.laioutr.cloud has none.
+Without it, CI fails.
 
 Without `RELEASE_TOKEN`, the release workflow stops with an error naming it.
 
@@ -166,6 +173,12 @@ Without `RELEASE_TOKEN`, the release workflow stops with an error naming it.
   **Pull requests** and **Issues: read and write**. release-please labels its release PRs through
   the issues API. A PR opened with the default `GITHUB_TOKEN` cannot trigger workflows, so release
   PRs would arrive with no CI and could never satisfy a required-status rule.
+
+**Branch protection**
+
+In Settings → Rules → Rulesets, add a branch ruleset for the default branch. Turn on **Require status checks to
+pass** and add the checks `lint`, `typecheck`, `test`, `build` and `workflows`. Without it, a pull request can be
+merged while CI fails.
 
 ### Private publishing
 

@@ -3,6 +3,7 @@ import { addPlugin, addServerScanDir, createResolver, defineNuxtModule, installM
 import { defu } from 'defu';
 import { applyRuntimeConfigTypes, applyTypeScriptConfig } from './setup/config';
 import { setupEvlog } from './setup/evlog';
+import { addPublicAssets } from './setup/publicAssets';
 import { registerLaioutrApp } from '@laioutr-core/kit';
 import { name, version } from '../package.json';
 
@@ -56,6 +57,7 @@ export default defineNuxtModule<ModuleOptions>({
     });
 
     addServerScanDir(resolveRuntimeModule('server/nitro'));
+    addPublicAssets(nuxt, resolve);
 
     for (const plugin of await resolveFiles(resolveRuntimeModule('app/plugins'), ['*.{ts,js}', '!*.{d,test}.ts'])) {
       addPlugin(plugin, { append: true });

@@ -1,1 +1,2 @@
 pnpm run lint:deps
+pnpm exec vitest run --project unit --project nuxt

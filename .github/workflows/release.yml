@@ -12,8 +12,8 @@ permissions:
 
 jobs:
   release:
-    # The template itself publishes nothing: `@laioutr-org/my-org__my-app` is a placeholder name, and a release
-    # run here only ever fails. Every repository made from the template releases as usual.
+    # The template itself publishes nothing: its package name is a placeholder, and a release run here only
+    # ever fails. Every repository made from the template releases as usual.
     if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     steps:

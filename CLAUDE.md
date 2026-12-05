@@ -19,6 +19,11 @@ pnpm test:types                            # vue-tsc over the module and the pla
 pnpm vitest run src/path/to/file.test.ts   # a single suite
 ```
 
+**A change is done when these pass:** `pnpm lint`, `pnpm lint:format`, `pnpm lint:css`, `pnpm lint:structure`,
+`pnpm lint:deps`, `pnpm test:types` and `pnpm test`. The git hooks run only some of them, and only on commit and
+push. After a change to `module.ts`, `src/setup/` or `package.json`, also run `pnpm prepack`, `pnpm lint:package`
+and `pnpm test:package`.
+
 fallow, knip, dependency-cruiser, jscpd, Stryker and commitlint keep their configs in `dev-ops/`.
 Only the `package.json` scripts and the git hooks pass those paths, so a bare `pnpm exec knip` runs
 without its config. Use `pnpm lint:deps`, `pnpm test:mutation` and the other scripts instead.
@@ -42,7 +47,7 @@ src/
     shared-fields/*.ts                     schema fields that several sections or blocks use
     plugins/*.ts
     assets/*.css
-    public/app-<name>/**
+    public/**                              served under /app-<name>/
   runtime/server/
     orchestr/<domain>/*.<type>.ts          handlers such as bySlug.query.ts
     orchestr/plugins/*.ts                  Nitro plugins
@@ -108,6 +113,9 @@ and narrowing casts in `src/runtime/`.
 - `*.action.ts` — mutations and side effects
 - `*.page-index.ts` — enumerate a page type's entities and resolve a URL back to one
 - `*.template.ts` — preset, labelled query inputs an editor picks from in Studio
+
+Editors can pick a query with input fields in Studio only through a `*.template.ts`. A detail page gets its
+query from `requiredQueries` in its page type instead.
 
 Use the entities, queries and actions from `@laioutr-core/canonical-types` wherever one fits, such as
 `Product` or `Location`. A shape there that feels wrong belongs upstream, not patched locally. Define your
