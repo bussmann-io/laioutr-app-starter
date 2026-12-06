@@ -82,9 +82,9 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises, objects with two or more properties split over several lines, no test files that Vitest would skip, no state shared between visitors and accessibility. Warnings fail as well.
+- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises, objects with two or more properties split over several lines, no test files that Vitest would skip, no state shared between visitors, checked request input, no fixed text in templates and accessibility. Warnings fail as well.
 - `pnpm lint:format` — Prettier with Laioutr's config, without semicolons.
-- `pnpm lint:css` — Stylelint with its recommended rules, which reject unknown properties, values and units.
+- `pnpm lint:css` — Stylelint with its recommended rules, which reject unknown properties, values and units. Every class in a component starts with its root class, such as `.event-list__title` in `EventList.vue`.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
 - `pnpm lint:deps` — unused code (knip), import cycles, imports from other domains and unlisted page types (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
 - `pnpm test:types` — vue-tsc. Templates may use only components and props that exist.

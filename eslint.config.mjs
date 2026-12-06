@@ -43,6 +43,62 @@ const inComposable = 'Load and change data in a composable under composables/<do
 
 const silentCatch = ':not(:has(ThrowStatement)):not(:has(CallExpression[callee.property.name=/^(warn|error)$/]))'
 
+const serverGlobals = [
+  consoleGlobal,
+  {
+    name: 'createError',
+    message: "The auto-imported createError is h3's and has no why or fix. Import createError from evlog.",
+  },
+  {
+    name: 'useLogger',
+    message: "The auto-imported useLogger can be another logger's. Import useLogger from evlog/nitro.",
+  },
+]
+
+const serverSyntax = [
+  consolaImport,
+  {
+    selector: "ImportDeclaration[source.value='h3'] > ImportSpecifier[imported.name='createError']",
+    message: "h3's createError has no why or fix. Import createError from evlog.",
+  },
+  {
+    selector: "ImportDeclaration[source.value='#imports'] > ImportSpecifier[imported.name=/^(createError|useLogger)$/]",
+    message: '#imports can resolve this to h3 or another logger. Import createError from evlog and useLogger from evlog/nitro.',
+  },
+  {
+    selector: `CatchClause${silentCatch}, CallExpression[callee.property.name='catch'] > :function${silentCatch}`,
+    message: 'This catch hides the error. Log it with useLogger(event).warn() or throw it again.',
+  },
+]
+
+const checkedReaders = (readers) =>
+  Object.entries(readers).map(([name, checked]) => ({
+    name,
+    message: `${name} trusts whatever the request sent. Use ${checked}(event, schema.parse) with a zod schema.`,
+  }))
+
+const urlInput = checkedReaders({
+  getQuery: 'getValidatedQuery',
+  getRouterParam: 'getValidatedRouterParams',
+  getRouterParams: 'getValidatedRouterParams',
+})
+
+const routeInput = [...urlInput, ...checkedReaders({ readBody: 'readValidatedBody' })]
+
+const webhookInput = [
+  ...urlInput,
+  ...['readBody', 'readValidatedBody'].map((name) => ({
+    name,
+    message: `${name} parses the body before its signature is checked. Read readRawBody(event), check the signature, then parse it with a zod schema.`,
+  })),
+]
+
+const importBans = (bans) =>
+  bans.map(({ name, message }) => ({
+    selector: `ImportDeclaration[source.value=/^(h3|#imports)$/] > ImportSpecifier[imported.name='${name}']`,
+    message,
+  }))
+
 const named = (files, message) => ({
   files,
   rules: {
@@ -137,6 +193,27 @@ export default [
     files: ['src/runtime/app/**/*.vue'],
     rules: {
       'vue/enforce-style-attribute': ['error', { allow: ['plain'] }],
+      'vue/no-bare-strings-in-template': [
+        'error',
+        {
+          attributes: {
+            '/.+/': [
+              'title',
+              'aria-label',
+              'aria-placeholder',
+              'aria-roledescription',
+              'aria-valuetext',
+              'heading',
+              'subline',
+              'description',
+              'caption',
+              'label',
+              'placeholder',
+            ],
+            img: ['alt'],
+          },
+        },
+      ],
       'no-restricted-globals': [
         'error',
         consoleGlobal,
@@ -231,34 +308,22 @@ export default [
   {
     files: ['src/runtime/server/**/*.ts'],
     rules: {
-      'no-restricted-globals': [
-        'error',
-        consoleGlobal,
-        {
-          name: 'createError',
-          message: "The auto-imported createError is h3's and has no why or fix. Import createError from evlog.",
-        },
-        {
-          name: 'useLogger',
-          message: "The auto-imported useLogger can be another logger's. Import useLogger from evlog/nitro.",
-        },
-      ],
-      'no-restricted-syntax': [
-        'error',
-        consolaImport,
-        {
-          selector: "ImportDeclaration[source.value='h3'] > ImportSpecifier[imported.name='createError']",
-          message: "h3's createError has no why or fix. Import createError from evlog.",
-        },
-        {
-          selector: "ImportDeclaration[source.value='#imports'] > ImportSpecifier[imported.name=/^(createError|useLogger)$/]",
-          message: '#imports can resolve this to h3 or another logger. Import createError from evlog and useLogger from evlog/nitro.',
-        },
-        {
-          selector: `CatchClause${silentCatch}, CallExpression[callee.property.name='catch'] > :function${silentCatch}`,
-          message: 'This catch hides the error. Log it with useLogger(event).warn() or throw it again.',
-        },
-      ],
+      'no-restricted-globals': ['error', ...serverGlobals],
+      'no-restricted-syntax': ['error', ...serverSyntax],
+    },
+  },
+  {
+    files: ['src/runtime/server/nitro/**/*.ts'],
+    rules: {
+      'no-restricted-globals': ['error', ...serverGlobals, ...routeInput],
+      'no-restricted-syntax': ['error', ...serverSyntax, ...importBans(routeInput)],
+    },
+  },
+  {
+    files: ['src/runtime/server/nitro/routes/webhooks/**/*.ts'],
+    rules: {
+      'no-restricted-globals': ['error', ...serverGlobals, ...webhookInput],
+      'no-restricted-syntax': ['error', ...serverSyntax, ...importBans(webhookInput)],
     },
   },
   named(['src/**/+([!.])-*.ts', 'src/**/[A-Z]*.ts'], 'TypeScript files are named in camelCase, such as bySlug.query.ts. Rename this file.'),

@@ -151,6 +151,10 @@ The platform sets no cache header on any of them. A redirect endpoint or a per-v
 never reach a shared cache, so it starts with `markVisitorResponse(event)` from `#imports`. That sends
 `Cache-Control: private, no-store`.
 
+Read request input with `getValidatedQuery`, `getValidatedRouterParams` or `readValidatedBody` and a zod
+schema. A webhook parses its body only after the signature check on `readRawBody(event)`. ESLint checks
+both.
+
 Two hard don'ts:
 
 1. **Never register a route under `/api/laioutr/*`, `/api/orchestr/*` or `/api/frontend/*`**, and never
@@ -216,7 +220,10 @@ A section or block holds its schema and passes the data on. ESLint allows it 60 
 - Keep all imports in the first `<script>` block. ESLint sorts both blocks as one list and cannot fix a
   split one.
 - Styles sit in `@layer lui-components`, without `scoped`. The root class is the file name in kebab-case,
-  so `EventList.vue` has `.event-list`.
+  so `EventList.vue` has `.event-list`. Every other class starts with `event-list__` or `event-list--`,
+  because styles are global: an `.icon` would style every `.icon` on the page. Stylelint checks this.
+- Text a visitor reads comes from a schema field, so editors can change it in Studio for every language.
+  ESLint rejects fixed text in templates and in props such as `heading` or `label`.
 - Whatever opens on a click is named `…Sheet`, `…Drawer`, `…Dialog`, `…Modal` or `…Overlay` and loads with
   `defineAsyncComponent(() => import('./EventSheet.vue'))`. ESLint rejects the static import.
 - With `pageChunks` on, a section's code loads only on the page types that use it. Code that runs on

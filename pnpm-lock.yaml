@@ -213,8 +213,8 @@ importers:
   .:
     dependencies:
       '@laioutr-core/kit':
-        specifier: ^0.90.0
-        version: 0.90.0
+        specifier: ^0.92.0
+        version: 0.92.0
       '@nuxt/kit':
         specifier: 3.16.2
         version: 3.16.2
@@ -241,20 +241,20 @@ importers:
         specifier: ^4.8.1
         version: 4.8.1(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))
       '@laioutr-app/ui':
-        specifier: ^2.43.0
-        version: 2.43.0(f28d5a9ba2e3befadfaa3cf7512cbab5)
+        specifier: ^2.43.2
+        version: 2.43.2(f28d5a9ba2e3befadfaa3cf7512cbab5)
       '@laioutr-core/canonical-types':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.49.2
+        version: 0.49.2
       '@laioutr-core/core-types':
-        specifier: ^0.90.0
-        version: 0.90.0
+        specifier: ^0.92.0
+        version: 0.92.0
       '@laioutr-core/devtools':
-        specifier: ^0.90.0
-        version: 0.90.0(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.22(typescript@6.0.3))
+        specifier: ^0.92.0
+        version: 0.92.0(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.22(typescript@6.0.3))
       '@laioutr-core/frontend-core':
-        specifier: ^0.90.0
-        version: 0.90.0(@opentelemetry/api-logs@0.221.0)(@opentelemetry/resources@2.11.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-logs@0.221.0(@opentelemetry/api@1.9.1))(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))(change-case@5.4.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(fuse.js@7.1.0)(ioredis@5.8.2(supports-color@8.1.1))(nuxt@3.16.2(@parcel/watcher@2.5.1)(@types/node@24.19.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(optionator@0.9.4)(rollup@4.52.5)(stylelint@18.2.0)(supports-color@8.1.1)(terser@5.51.4)(typescript@6.0.3)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(rollup@4.52.5)(supports-color@8.1.1)(typescript@6.0.3)(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))
+        specifier: ^0.92.0
+        version: 0.92.0(@opentelemetry/api-logs@0.221.0)(@opentelemetry/resources@2.11.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-logs@0.221.0(@opentelemetry/api@1.9.1))(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))(change-case@5.4.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(fuse.js@7.1.0)(ioredis@5.8.2(supports-color@8.1.1))(nuxt@3.16.2(@parcel/watcher@2.5.1)(@types/node@24.19.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(optionator@0.9.4)(rollup@4.52.5)(stylelint@18.2.0)(supports-color@8.1.1)(terser@5.51.4)(typescript@6.0.3)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(rollup@4.52.5)(supports-color@8.1.1)(typescript@6.0.3)(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))
       '@laioutr/cli':
         specifier: ^0.6.1
         version: 0.6.1(supports-color@8.1.1)
@@ -342,12 +342,18 @@ importers:
       postcss-html:
         specifier: ^2.0.1
         version: 2.0.1(postcss@8.5.34)
+      postcss-selector-parser:
+        specifier: ^7.2.1
+        version: 7.2.1
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
       publint:
         specifier: ^0.3.25
         version: 0.3.25
+      scule:
+        specifier: ^1.3.0
+        version: 1.3.0
       stylelint:
         specifier: ^18.2.0
         version: 18.2.0
@@ -1985,45 +1991,45 @@ packages:
   '@kwsites/promise-deferred@1.1.1':
     resolution: {integrity: sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw==}
 
-  '@laioutr-app/ui@2.43.0':
-    resolution: {integrity: sha512-R4FAT6Q+IJ/RlPjX90Kd9jtljS/GLnYpYbty4BBKZdGkZZhJAfXNF48czaKZ2IvjzoOvVlIRof1yoWfTEGe2sw==}
+  '@laioutr-app/ui@2.43.2':
+    resolution: {integrity: sha512-YW9fIWEFpokUI08+1GuvHYro5Cr0NyGIh5q9LZTGZRqYlzwzIQnUgWwnBTNIYXOLU35GiwsrPoOdDkrdQ1bgjA==}
 
-  '@laioutr-core/canonical-types@0.49.0':
-    resolution: {integrity: sha512-ub6AAYrIZ2L2AeEeu7vLrR50PWioDuBUNwPKT0WvHst4gRGVyfU6pw/SoiirDurchYi7fpZhuv88+u6v0XISww==}
+  '@laioutr-core/canonical-types@0.49.2':
+    resolution: {integrity: sha512-CKkT9MUXmCG02XFhIlAQJEw+7vucmSjRq3JDEfPim1saeogEZXKxlOW5YXc2bS8Bws4pf1asozjks+G3kyz/0w==}
 
-  '@laioutr-core/core-types@0.90.0':
-    resolution: {integrity: sha512-GZEzhtk+OkqvzeUJjEkFhtEvTN1It4c9XmvTpGne2lPDkNrkVid2jiXW6TZeZfTjPK+LqBHtAz1wAjca/PHbMg==}
+  '@laioutr-core/core-types@0.92.0':
+    resolution: {integrity: sha512-FbpQBg/8p8CyiRIC4CatAJCliebpMYfHVyabh1ztryRniDcXrdzJ5wnFCH+Tl+jlkFwRNEALsZ1afGkCZke5xg==}
 
-  '@laioutr-core/devtools@0.90.0':
-    resolution: {integrity: sha512-/98NozcQ9BtzLLHPYHgSutswxqkPRD/jByGMPYgmI8+49dvG8ZM8qsb0PcoQZbr00Pnegls1Crp3Hc8Mr0baAw==}
+  '@laioutr-core/devtools@0.92.0':
+    resolution: {integrity: sha512-UL7pISKS2wKEO7p5/72KN6JbkvNY84d0F+cGHvyN1US8BFAOQVhVgJ0RBUTayZTdyuU/XaRFNiYl+poEk5/a9g==}
     peerDependencies:
       vite: ^4.0.0 || ^5.0.0 || ^6.0.0
 
   '@laioutr-core/expression-operators@0.4.0':
     resolution: {integrity: sha512-CjSGrCZvXs6YLMEwBUzShQ/rP8n581GCwNydjiupbPjw/OucyhgXclfzUDFu/UlAJ4CiiLy47xQb+Cy9viTF9A==}
 
-  '@laioutr-core/frontend-core@0.90.0':
-    resolution: {integrity: sha512-/hiYoTovkZUthTgop1/woNZ+ysQ+s49hQ5Ek47wWjrXtzPwhH8OopPw4CFWk3XxTUTKjXsuwnV/IruJHTDCmPQ==}
+  '@laioutr-core/frontend-core@0.92.0':
+    resolution: {integrity: sha512-5d65Oa9P2DZifz04GEIxu3HDQ48FO8NNs8TdN/e4Hv8kHB6l/wJbC2a9bTDKqMWUcvqpfs2NGG1F7yB0Vj//0w==}
 
-  '@laioutr-core/kit@0.90.0':
-    resolution: {integrity: sha512-trLY6h9nto7CiGzOYO523+T3k/UvpQd2YgyiS5LSkf/JgRBiEGi1eeWJMJKlNbiJfwQmRTVm4xbfrMtX5aiW1Q==}
+  '@laioutr-core/kit@0.92.0':
+    resolution: {integrity: sha512-u14Clp02vex5cfhjPZE6ArQZ9TVLLNNZZ8i8BMScgcwDywwNWU+sBxXBBOTk+l2/lywPQppkFpnwgNjhuIHeUw==}
 
-  '@laioutr-core/orchestr@0.90.0':
-    resolution: {integrity: sha512-rtr1gmVPrk9d72Gr0yaz00QWNWPmevSUZ7Jg92HIrwsQP4MrjJCYjPuFQn5BT/BC7HFwBeTE2g2it5214tyS9A==}
+  '@laioutr-core/orchestr@0.92.0':
+    resolution: {integrity: sha512-NEfWfpY/fBkg5wPlLtZVvx9bJABPC9QOxav5Gx741KskXrJws7Y5KL6mgY5yP3MI04p5vcVCxOzsNB05IzoYKw==}
     peerDependencies:
       pinia: 3.0.2
       vue-router: ^4.5.0
 
-  '@laioutr-core/ui-kit@2.43.0':
-    resolution: {integrity: sha512-dAjujDEO32p8HbHYTK3H8mzvFC7fFrGH2pYpVt9wurg5ep9XjoxjxI9MYL86DhnpnYQIVueGASFGMnVuFtnKjw==}
+  '@laioutr-core/ui-kit@2.43.2':
+    resolution: {integrity: sha512-S7RrwFXr97t1MNe5x7wy+awfhoqMltU7mT/BhWMdC9dD4gS2WMRoXTPd5IyepGKLXpP/O6CH0p50dMbODkC2Fg==}
     peerDependencies:
       vue-router: ^4.5.0
 
-  '@laioutr-core/ui-tokens@2.43.0':
-    resolution: {integrity: sha512-ziFk4khgYmLfCuadzAePl5pwDsabHDEvdLB8E44dFRdNq4TxrLTrt7C7oE6nYm+I7W+2Et3lwOF75iCjciUX/Q==}
+  '@laioutr-core/ui-tokens@2.43.2':
+    resolution: {integrity: sha512-cB/Y71wQ64u0O4Ad+rrg4GD3rjoLUcu0CYq0/qHfabqi8QdCTdMOqf9hrEFDbdtIgK8yz7uWBU5O758iycaOvg==}
 
-  '@laioutr-core/ui@2.43.0':
-    resolution: {integrity: sha512-7JPn7Blk4HdRkWjG6Ad/xrznvI1dTLjdd1lS17JWiyou0k4KX04zREPMKEo9V/MRHPZuQKVudct4pSEzFK8KzQ==}
+  '@laioutr-core/ui@2.43.2':
+    resolution: {integrity: sha512-niI+7zeBRAsnPwFdSs6pulLHPDZgkzilRtUvidl0F3J4915cWc29wZCimT4bBxIc26w2wz0OJNqog+WAhj+ALg==}
     peerDependencies:
       vite: ^4.0.0 || ^5.0.0 || ^6.0.0
 
@@ -3023,6 +3029,7 @@ packages:
     engines: {node: '>=14.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-parser/binding-linux-arm64-musl@0.160.0':
     resolution: {integrity: sha512-uiVA0AemCVB3+oZ3JmjQCSEqiGIgl+o3+bLqORIfviJbyYlVUChoRh6cVbyyDG6zm4fW0RtQIdKq3fVYuNTA3Q==}
@@ -3041,6 +3048,7 @@ packages:
     engines: {node: '>=14.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@oxc-parser/binding-linux-ppc64-gnu@0.160.0':
     resolution: {integrity: sha512-h/tr4lWGdRXs4rUktl84Z0CprQhdDlxN4D82/cCcoKr0Kb4TEIJriXZVqHPznp12/uBWcV+BiihUBPbeyZm1KQ==}
@@ -3083,6 +3091,7 @@ packages:
     engines: {node: '>=14.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-parser/binding-linux-x64-musl@0.160.0':
     resolution: {integrity: sha512-NOT9x+x27Aitn+z6PggidaeHiKOpbglRXwzcHg+3VqbMT7nv/C3fnXKeVESy4o0u3Yb3mEocwPrtzlT5O53JSA==}
@@ -3101,6 +3110,7 @@ packages:
     engines: {node: '>=14.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@oxc-parser/binding-openharmony-arm64@0.160.0':
     resolution: {integrity: sha512-kXFdUqEkbB1E66dfqu7sk65w0CaDVp+uPeJ4eOacxBuVgKk/poy+b8/XpFfV443UNB8LUUvzgTzyWLxDQte2Dw==}
@@ -3324,6 +3334,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [arm]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-arm-glibc@2.5.1':
     resolution: {integrity: sha512-RCdZlEyTs8geyBkkcnPWvtXLY44BCeZKmGYRtSgtwwnHR4dxfHRG3gR99XdMEdQ7KeiDdasJwwvNSF5jKtDwdA==}
@@ -3336,6 +3347,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [arm]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-arm-musl@2.5.1':
     resolution: {integrity: sha512-6E+m/Mm1t1yhB8X412stiKFG3XykmgdIOqhjWj+VL8oHkKABfu/gjFj8DvLrYVHSBNC+/u5PeNrujiSQ1zwd1Q==}
@@ -3348,6 +3360,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-arm64-glibc@2.5.1':
     resolution: {integrity: sha512-LrGp+f02yU3BN9A+DGuY3v3bmnFUggAITBGriZHUREfNEzZh/GO06FF5u2kx8x+GBEUYfyTGamol4j3m9ANe8w==}
@@ -3360,6 +3373,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-arm64-musl@2.5.1':
     resolution: {integrity: sha512-cFOjABi92pMYRXS7AcQv9/M1YuKRw8SZniCDw0ssQb/noPkRzA+HBDkwmyOJYp5wXcsTrhxO0zq1U11cK9jsFg==}
@@ -3372,6 +3386,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-x64-glibc@2.5.1':
     resolution: {integrity: sha512-GcESn8NZySmfwlTsIur+49yDqSny2IhPeZfXunQi48DMugKeZ7uy1FX83pO0X22sHntJ4Ub+9k34XQCX+oHt2A==}
@@ -3384,6 +3399,7 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-x64-musl@2.5.1':
     resolution: {integrity: sha512-n0E2EQbatQ3bXhcH2D1XIAANAcTZkQICBPVaxMeaCVBtOpBZpWJuf7LwyWPSBDITb7In8mqQgJ7gH8CILCURXg==}
@@ -4104,9 +4120,6 @@ packages:
 
   '@unocss/core@66.2.3':
     resolution: {integrity: sha512-mRpwm3HUAqCtQrBB7+vkCp0qDZT+G1s2EAVJIF6zzrnoqb2BmIlHgz7DXVDufRFMRJtQUCp2jVMtEQZCTXEVjQ==}
-
-  '@unocss/core@66.5.4':
-    resolution: {integrity: sha512-UDS2CRgyQCEFH+5kStDyJd7OFtgkIUZYn5Ahr5z7v3jc/pEfeOJ0mxsNAr+FgMS/xb17vy4sVFvx3jj/FwMZ1A==}
 
   '@unocss/extractor-arbitrary-variants@66.2.3':
     resolution: {integrity: sha512-QQig1VnIfFJPVnp3lSM0za/7zZS91A+qOmEfOvbabiJ+dyI48wUU6MgP6/xZ5qZK6bvkuyQC9Ta73g9vXXuSZw==}
@@ -8238,10 +8251,6 @@ packages:
     resolution: {integrity: sha512-Q8qQfPiZ+THO/3ZrOrO0cJJKfpYCagtMUkXbnEfmgUjwXg6z/WBeOyS9APBBPCTSiDV+s4SwQGu8yFsiMRIudg==}
     engines: {node: '>=4'}
 
-  postcss-selector-parser@7.1.0:
-    resolution: {integrity: sha512-8sLjZwK0R+JlxlYcTuVnyT2v+htpdrjDOKuMcOVdYjt52Lh8hWRYpxBPoKx/Zg+bcjc3wx6fmQevMmUztS/ccA==}
-    engines: {node: '>=4'}
-
   postcss-selector-parser@7.2.1:
     resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
     engines: {node: '>=4'}
@@ -9329,8 +9338,8 @@ packages:
     resolution: {integrity: sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==}
     engines: {node: '>=0.6.11 <=0.7.0 || >=0.7.3'}
 
-  turbo-stream@3.1.0:
-    resolution: {integrity: sha512-tVI25WEXl4fckNEmrq70xU1XumxUwEx/FZD5AgEcV8ri7Wvrg2o7GEq8U7htrNx3CajciGm+kDyhRf5JB6t7/A==}
+  turbo-stream@3.2.1:
+    resolution: {integrity: sha512-BaX0eWz3IrypOVDFqPv3VGD6uZZW8y3oFAOJqZQ+oopmOyQ8/xNm7IMwAJFvxax2DBa8zSk+/AeqA6D6b1PXGg==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -11849,14 +11858,14 @@ snapshots:
 
   '@kwsites/promise-deferred@1.1.1': {}
 
-  '@laioutr-app/ui@2.43.0(f28d5a9ba2e3befadfaa3cf7512cbab5)':
+  '@laioutr-app/ui@2.43.2(f28d5a9ba2e3befadfaa3cf7512cbab5)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.10
-      '@laioutr-core/canonical-types': 0.49.0
-      '@laioutr-core/core-types': 0.90.0
-      '@laioutr-core/frontend-core': 0.90.0(@opentelemetry/api-logs@0.221.0)(@opentelemetry/resources@2.11.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-logs@0.221.0(@opentelemetry/api@1.9.1))(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))(change-case@5.4.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(fuse.js@7.1.0)(ioredis@5.8.2(supports-color@8.1.1))(nuxt@3.16.2(@parcel/watcher@2.5.1)(@types/node@24.19.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(optionator@0.9.4)(rollup@4.52.5)(stylelint@18.2.0)(supports-color@8.1.1)(terser@5.51.4)(typescript@6.0.3)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(rollup@4.52.5)(supports-color@8.1.1)(typescript@6.0.3)(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))
-      '@laioutr-core/kit': 0.90.0
-      '@laioutr-core/ui': 2.43.0(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(rollup@4.52.5)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))
+      '@laioutr-core/canonical-types': 0.49.2
+      '@laioutr-core/core-types': 0.92.0
+      '@laioutr-core/frontend-core': 0.92.0(@opentelemetry/api-logs@0.221.0)(@opentelemetry/resources@2.11.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-logs@0.221.0(@opentelemetry/api@1.9.1))(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))(change-case@5.4.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(fuse.js@7.1.0)(ioredis@5.8.2(supports-color@8.1.1))(nuxt@3.16.2(@parcel/watcher@2.5.1)(@types/node@24.19.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(optionator@0.9.4)(rollup@4.52.5)(stylelint@18.2.0)(supports-color@8.1.1)(terser@5.51.4)(typescript@6.0.3)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(rollup@4.52.5)(supports-color@8.1.1)(typescript@6.0.3)(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))
+      '@laioutr-core/kit': 0.92.0
+      '@laioutr-core/ui': 2.43.2(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(rollup@4.52.5)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))
       '@nuxt/kit': 3.16.2
       '@unhead/schema-org': 2.1.19(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))
       '@vueuse/core': 13.1.0(vue@3.5.22(typescript@6.0.3))
@@ -11921,31 +11930,31 @@ snapshots:
       - vue-router
       - webpack
 
-  '@laioutr-core/canonical-types@0.49.0':
+  '@laioutr-core/canonical-types@0.49.2':
     dependencies:
       '@ebec/http': 2.3.0
-      '@laioutr-core/core-types': 0.90.0
+      '@laioutr-core/core-types': 0.92.0
       '@screeny05/ts-money': 1.1.0
       ebec: 2.3.0
       schema-dts: 2.1.0
       type-fest: 5.7.0
       zod: 3.25.61
 
-  '@laioutr-core/core-types@0.90.0':
+  '@laioutr-core/core-types@0.92.0':
     dependencies:
       '@laioutr/expression': 2.1.0
       ebec: 2.3.0
       type-fest: 5.7.0
       zod: 3.25.61
 
-  '@laioutr-core/devtools@0.90.0(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.22(typescript@6.0.3))':
+  '@laioutr-core/devtools@0.92.0(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.22(typescript@6.0.3))':
     dependencies:
       '@nuxt/devtools': 2.7.0(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.22(typescript@6.0.3))
       '@nuxt/devtools-kit': 2.5.0(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))
       '@nuxt/kit': 3.16.2
       '@nuxt/schema': 3.16.2
       sirv: 3.0.2
-      turbo-stream: 3.1.0
+      turbo-stream: 3.2.1
       vite: 6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
@@ -11959,12 +11968,12 @@ snapshots:
       '@laioutr/expression': 2.1.0
       '@screeny05/ts-money': 1.1.0
 
-  '@laioutr-core/frontend-core@0.90.0(@opentelemetry/api-logs@0.221.0)(@opentelemetry/resources@2.11.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-logs@0.221.0(@opentelemetry/api@1.9.1))(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))(change-case@5.4.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(fuse.js@7.1.0)(ioredis@5.8.2(supports-color@8.1.1))(nuxt@3.16.2(@parcel/watcher@2.5.1)(@types/node@24.19.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(optionator@0.9.4)(rollup@4.52.5)(stylelint@18.2.0)(supports-color@8.1.1)(terser@5.51.4)(typescript@6.0.3)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(rollup@4.52.5)(supports-color@8.1.1)(typescript@6.0.3)(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))':
+  '@laioutr-core/frontend-core@0.92.0(@opentelemetry/api-logs@0.221.0)(@opentelemetry/resources@2.11.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-logs@0.221.0(@opentelemetry/api@1.9.1))(@unhead/vue@2.1.19(vue@3.5.22(typescript@6.0.3)))(change-case@5.4.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(fuse.js@7.1.0)(ioredis@5.8.2(supports-color@8.1.1))(nuxt@3.16.2(@parcel/watcher@2.5.1)(@types/node@24.19.4)(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(optionator@0.9.4)(rollup@4.52.5)(stylelint@18.2.0)(supports-color@8.1.1)(terser@5.51.4)(typescript@6.0.3)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(rollup@4.52.5)(supports-color@8.1.1)(typescript@6.0.3)(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))':
     dependencies:
-      '@laioutr-core/core-types': 0.90.0
+      '@laioutr-core/core-types': 0.92.0
       '@laioutr-core/expression-operators': 0.4.0
-      '@laioutr-core/kit': 0.90.0
-      '@laioutr-core/orchestr': 0.90.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(pinia@3.0.2(typescript@6.0.3)(vue@3.5.22(typescript@6.0.3)))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))
+      '@laioutr-core/kit': 0.92.0
+      '@laioutr-core/orchestr': 0.92.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(pinia@3.0.2(typescript@6.0.3)(vue@3.5.22(typescript@6.0.3)))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))
       '@laioutr/expression': 2.1.0
       '@nuxt/image': 1.9.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))
       '@nuxt/kit': 3.16.2
@@ -12047,9 +12056,9 @@ snapshots:
       - vue
       - vue-router
 
-  '@laioutr-core/kit@0.90.0':
+  '@laioutr-core/kit@0.92.0':
     dependencies:
-      '@laioutr-core/core-types': 0.90.0
+      '@laioutr-core/core-types': 0.92.0
       '@nuxt/kit': 3.16.2
       '@nuxt/schema': 3.16.2
       '@parcel/watcher': 2.5.0
@@ -12060,10 +12069,10 @@ snapshots:
     transitivePeerDependencies:
       - magicast
 
-  '@laioutr-core/orchestr@0.90.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(pinia@3.0.2(typescript@6.0.3)(vue@3.5.22(typescript@6.0.3)))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))':
+  '@laioutr-core/orchestr@0.92.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(pinia@3.0.2(typescript@6.0.3)(vue@3.5.22(typescript@6.0.3)))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))':
     dependencies:
       '@ebec/http': 2.3.0
-      '@laioutr-core/core-types': 0.90.0
+      '@laioutr-core/core-types': 0.92.0
       '@nuxt/kit': 3.16.2
       '@opentelemetry/api': 1.9.1
       '@pinia/colada': 0.17.1(pinia@3.0.2(typescript@6.0.3)(vue@3.5.22(typescript@6.0.3)))
@@ -12081,7 +12090,7 @@ snapshots:
       radash: 12.1.0
       redis: 6.2.1(@opentelemetry/api@1.9.1)
       stable-hash: 0.0.6
-      turbo-stream: 3.1.0
+      turbo-stream: 3.2.1
       type-fest: 5.7.0
       unstorage: 1.16.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))
       vue-router: 4.6.3(vue@3.5.22(typescript@6.0.3))
@@ -12108,14 +12117,14 @@ snapshots:
       - magicast
       - uploadthing
 
-  '@laioutr-core/ui-kit@2.43.0(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))':
+  '@laioutr-core/ui-kit@2.43.2(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))':
     dependencies:
       '@iconify-json/bxl': 1.2.4
       '@iconify-json/circle-flags': 1.2.6
       '@iconify-json/noto': 1.2.3
       '@iconify-json/simple-icons': 1.2.40
-      '@laioutr-core/core-types': 0.90.0
-      '@laioutr-core/ui-tokens': 2.43.0
+      '@laioutr-core/core-types': 0.92.0
+      '@laioutr-core/ui-tokens': 2.43.2
       '@nuxt/fonts': 0.10.3(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))
       '@nuxt/icon': 1.13.0(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.22(typescript@6.0.3))
       '@nuxt/image': 1.9.0(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))
@@ -12173,17 +12182,17 @@ snapshots:
       - vue
       - webpack
 
-  '@laioutr-core/ui-tokens@2.43.0': {}
+  '@laioutr-core/ui-tokens@2.43.2': {}
 
-  '@laioutr-core/ui@2.43.0(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(rollup@4.52.5)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))':
+  '@laioutr-core/ui@2.43.2(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(rollup@4.52.5)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))':
     dependencies:
       '@iconify-json/circle-flags': 1.2.6
       '@iconify-json/hugeicons': 1.2.3
       '@iconify-json/noto': 1.2.3
       '@iconify-json/solar': 1.2.2
-      '@laioutr-core/core-types': 0.90.0
-      '@laioutr-core/kit': 0.90.0
-      '@laioutr-core/ui-kit': 2.43.0(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))
+      '@laioutr-core/core-types': 0.92.0
+      '@laioutr-core/kit': 0.92.0
+      '@laioutr-core/ui-kit': 2.43.2(@unocss/webpack@66.2.3(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34)))(db0@0.3.4)(ioredis@5.8.2(supports-color@8.1.1))(postcss@8.5.34)(supports-color@8.1.1)(vite@6.4.1(@types/node@24.19.4)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.1))(vue-router@4.6.3(vue@3.5.22(typescript@6.0.3)))(vue@3.5.22(typescript@6.0.3))(webpack@5.102.1(cssnano@7.1.1(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.11)(postcss@8.5.34))
       '@nuxt/kit': 3.16.2
       '@nuxtjs/i18n': 9.5.2(eslint@9.39.5(jiti@2.6.1)(supports-color@8.1.1))(rollup@4.52.5)(supports-color@8.1.1)(vue@3.5.22(typescript@6.0.3))
       '@vueuse/core': 13.1.0(vue@3.5.22(typescript@6.0.3))
@@ -12572,7 +12581,7 @@ snapshots:
       '@nuxt/kit': 3.16.2
       consola: 3.4.2
       defu: 6.1.7
-      h3: 1.15.4
+      h3: 1.15.3
       image-meta: 0.2.2
       ohash: 1.1.6
       pathe: 2.0.3
@@ -12859,8 +12868,8 @@ snapshots:
       defu: 6.1.7
       esbuild: 0.25.11
       estree-walker: 3.0.3
-      h3: 1.15.4
-      knitwork: 1.3.0
+      h3: 1.15.3
+      knitwork: 1.2.0
       magic-string: 0.30.21
       mlly: 1.8.2
       oxc-parser: 0.61.2
@@ -14967,8 +14976,6 @@ snapshots:
 
   '@unocss/core@66.2.3': {}
 
-  '@unocss/core@66.5.4': {}
-
   '@unocss/extractor-arbitrary-variants@66.2.3':
     dependencies:
       '@unocss/core': 66.2.3
@@ -15076,7 +15083,7 @@ snapshots:
 
   '@unocss/rule-utils@66.2.3':
     dependencies:
-      '@unocss/core': 66.5.4
+      '@unocss/core': 66.2.3
       magic-string: 0.30.21
 
   '@unocss/transformer-attributify-jsx@66.2.3':
@@ -16371,7 +16378,7 @@ snapshots:
   css-tree@2.2.1:
     dependencies:
       mdn-data: 2.0.28
-      source-map-js: 1.2.1
+      source-map-js: 1.2.4
 
   css-tree@2.3.1:
     dependencies:
@@ -17988,7 +17995,7 @@ snapshots:
       defu: 6.1.7
       destr: 2.0.5
       etag: 1.8.1
-      h3: 1.15.4
+      h3: 1.15.3
       image-meta: 0.2.2
       listhen: 1.9.0
       ofetch: 1.4.1
@@ -19449,13 +19456,13 @@ snapshots:
   postcss-calc@10.1.1(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
   postcss-calc@10.1.1(postcss@8.5.6):
     dependencies:
       postcss: 8.5.6
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
   postcss-clamp@4.1.0(postcss@8.5.34):
@@ -19549,12 +19556,12 @@ snapshots:
   postcss-discard-comments@7.0.4(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-discard-comments@7.0.4(postcss@8.5.6):
     dependencies:
       postcss: 8.5.6
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-discard-duplicates@7.0.2(postcss@8.5.34):
     dependencies:
@@ -19657,7 +19664,7 @@ snapshots:
       caniuse-api: 3.0.0
       cssnano-utils: 5.0.1(postcss@8.5.34)
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-merge-rules@7.0.6(postcss@8.5.6):
     dependencies:
@@ -19665,7 +19672,7 @@ snapshots:
       caniuse-api: 3.0.0
       cssnano-utils: 5.0.1(postcss@8.5.6)
       postcss: 8.5.6
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-minify-font-values@7.0.1(postcss@8.5.34):
     dependencies:
@@ -19709,13 +19716,13 @@ snapshots:
     dependencies:
       cssesc: 3.0.0
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-minify-selectors@7.0.5(postcss@8.5.6):
     dependencies:
       cssesc: 3.0.0
       postcss: 8.5.6
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-nested@7.0.2(postcss@8.5.34):
     dependencies:
@@ -19961,11 +19968,6 @@ snapshots:
       cssesc: 3.0.0
       util-deprecate: 1.0.2
 
-  postcss-selector-parser@7.1.0:
-    dependencies:
-      cssesc: 3.0.0
-      util-deprecate: 1.0.2
-
   postcss-selector-parser@7.2.1:
     dependencies:
       util-deprecate: 1.0.2
@@ -19985,12 +19987,12 @@ snapshots:
   postcss-unique-selectors@7.0.4(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-unique-selectors@7.0.4(postcss@8.5.6):
     dependencies:
       postcss: 8.5.6
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   postcss-value-parser@4.2.0: {}
 
@@ -20830,13 +20832,13 @@ snapshots:
     dependencies:
       browserslist: 4.29.6
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   stylehacks@7.0.6(postcss@8.5.6):
     dependencies:
       browserslist: 4.29.6
       postcss: 8.5.6
-      postcss-selector-parser: 7.1.0
+      postcss-selector-parser: 7.2.1
 
   stylelint-config-html@2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.2.0):
     dependencies:
@@ -21131,7 +21133,7 @@ snapshots:
 
   tunnel@0.0.6: {}
 
-  turbo-stream@3.1.0: {}
+  turbo-stream@3.2.1: {}
 
   type-check@0.4.0:
     dependencies:
@@ -21470,7 +21472,7 @@ snapshots:
       anymatch: 3.1.3
       chokidar: 4.0.3
       destr: 2.0.5
-      h3: 1.15.4
+      h3: 1.15.3
       lru-cache: 10.4.3
       node-fetch-native: 1.6.7
       ofetch: 1.4.1

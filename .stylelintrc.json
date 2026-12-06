@@ -1,11 +1,17 @@
 {
   "extends": ["stylelint-config-recommended"],
   "ignoreFiles": ["dist/**", "**/.nuxt/**", "**/.output/**", "coverage/**", "reports/**"],
-  "plugins": ["stylelint-no-unsupported-browser-features"],
+  "plugins": ["stylelint-no-unsupported-browser-features", "./dev-ops/stylelint/classes.mjs"],
   "overrides": [
     {
       "files": ["**/*.vue"],
       "extends": ["stylelint-config-html/vue"]
+    },
+    {
+      "files": ["src/runtime/app/**/*.vue"],
+      "rules": {
+        "classes/root-prefix": true
+      }
     }
   ],
   "rules": {
