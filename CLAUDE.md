@@ -88,6 +88,9 @@ A function without state goes to `shared/utils/`, so there is no `app/utils/`. F
 and `server/nitro/` load on their own, without an entry in `module.ts`:
 `nitro/api/app-<name>/cart.get.ts` answers `GET /api/app-<name>/cart`.
 
+A composable creates its refs inside its function, because the server shares a file-level `ref()` between all
+visitors. ESLint checks this.
+
 **Every page type belongs in the list in `app/plugins/pageTypes.ts`.** Without it, links to its pages are
 empty and an unknown address answers 200 instead of 404. `pnpm lint:deps` checks this.
 
@@ -244,6 +247,9 @@ measurably degrades composition, and never anything already visible in the schem
 Commit messages are the changelog: release-please turns the conventional commits on `main` into the
 release notes. Write the commit title for the **package consumer**, not the contributor. Build
 internals, refactor lists and type-system mechanics belong in the commit body.
+
+A squash merge makes the pull request title the commit on `main`, so title a pull request the same way. CI checks
+it with commitlint.
 
 Breaking changes put `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` footer with a
 before/after snippet.

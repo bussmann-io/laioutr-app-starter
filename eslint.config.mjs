@@ -1,6 +1,7 @@
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments'
 import stylistic from '@stylistic/eslint-plugin'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
+import vueA11y from 'eslint-plugin-vuejs-accessibility'
 import larrylint from 'larrylint'
 import comments from './dev-ops/eslint/comments.mjs'
 import pkg from './package.json' with { type: 'json' }
@@ -104,6 +105,11 @@ export default [
     },
   },
   {
+    files: ['**/*.vue'],
+    plugins: { 'vuejs-accessibility': vueA11y },
+    rules: vueA11y.configs.recommended.rules,
+  },
+  {
     files: ['src/**/*.{ts,vue}'],
     languageOptions: {
       parserOptions: {
@@ -157,6 +163,22 @@ export default [
               message: 'This opens on a click. Load it with defineAsyncComponent(() => import()), so pages do not ship it up front.',
             },
           ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/runtime/app/**/*.ts'],
+    ignores: ['src/runtime/app/**/*.test.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        consolaImport,
+        {
+          selector:
+            ':matches(Program, Program > ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > CallExpression[callee.name=/^(ref|shallowRef|reactive|shallowReactive)$/]',
+          message:
+            'On the server, every visitor shares a ref created outside a function. Create it inside the composable, or use useState().',
         },
       ],
     },

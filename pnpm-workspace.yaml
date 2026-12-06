@@ -5,19 +5,13 @@ engineStrict: true
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
+  protobufjs: false
   sharp: true
   unrs-resolver: true
   vue-demi: true
-ignoredBuiltDependencies:
-  - protobufjs
-  - yarn
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - esbuild
-  - json-editor-vue
-  - sharp
-  - unrs-resolver
-  - vue-demi
+  yarn: false
+skills:
+  dirs: []
 minimumReleaseAgeExclude:
   - '@laioutr-core/canonical-types'
   - '@laioutr-core/core-types'

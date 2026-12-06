@@ -82,12 +82,12 @@ The ESLint config includes [larrylint](https://github.com/bussmann-io/larrylint)
 
 Every check runs in CI:
 
-- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises, objects with two or more properties split over several lines and no test files that Vitest would skip.
+- `pnpm lint` — ESLint with larrylint, plus rules for file names, names of queries and page types, thin sections, shared schema fields, data only in composables, lazy overlays, CSS layers, no casts, no deprecated APIs, no silent `catch` on the server, logging through evlog, short comments, awaited promises, objects with two or more properties split over several lines, no test files that Vitest would skip, no state shared between visitors and accessibility. Warnings fail as well.
 - `pnpm lint:format` — Prettier with Laioutr's config, without semicolons.
-- `pnpm lint:css` — Stylelint.
+- `pnpm lint:css` — Stylelint with its recommended rules, which reject unknown properties, values and units.
 - `pnpm lint:structure` — every file in `src/` is in its place, has the right name and imports only what it may (fallow). [CLAUDE.md](CLAUDE.md#architecture) lists the places.
 - `pnpm lint:deps` — unused code (knip), import cycles, imports from other domains and unlisted page types (dependency-cruiser), duplicates (jscpd) and complexity (fallow).
-- `pnpm test:types` — vue-tsc.
+- `pnpm test:types` — vue-tsc. Templates may use only components and props that exist.
 - `pnpm test` — Vitest in three groups: `unit` runs `src/**/*.test.ts` in Node, `nuxt` runs `src/runtime/app/**/*.test.ts` in the playground's Nuxt app, and `e2e` runs `test/`. The `nuxt` group also fails when a name is gone that Studio may have stored, such as a section or a schema field. The run fails when a line or branch in `server/mappers/` or `shared/utils/` runs in no test.
 - `pnpm lint:package` — publint and attw on the built module. Run `pnpm prepack` first.
 - `pnpm test:package` — the `e2e` group with the built module instead of the source. Run `pnpm prepack` first.
@@ -127,6 +127,9 @@ A query that finds nothing is not an error, so it returns `notFound()`. On a det
 Releases run through [release-please](https://github.com/googleapis/release-please). It reads the
 conventional commits on `main`, including direct pushes, and keeps a release PR open with the version
 bump and the changelog. Merging that PR tags the release and creates a GitHub release.
+
+A squash merge turns the pull request title into the commit on `main`, so CI checks the title with
+commitlint.
 
 The publish workflow runs on every GitHub release and packs the module with
 `pnpm publish --dry-run`, so the template's placeholder package never reaches a registry. In an app
@@ -177,8 +180,8 @@ Without `RELEASE_TOKEN`, the release workflow stops with an error naming it.
 **Branch protection**
 
 In Settings → Rules → Rulesets, add a branch ruleset for the default branch. Turn on **Require status checks to
-pass** and add the checks `lint`, `typecheck`, `test`, `build` and `workflows`. Without it, a pull request can be
-merged while CI fails.
+pass** and add the checks `lint`, `typecheck`, `test`, `build`, `workflows` and `pr-title`. Without it, a pull
+request can be merged while CI fails.
 
 ### Private publishing
 
